@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP English Academy — Didactic &amp; Methodical Hospitality &amp; Cruise English</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: "#06101E",
+              900: "#0B192C",
+              800: "#152B47",
+              700: "#1E3A5F"
+            },
+            gold: {
+              600: "#8C6828",
+              500: "#A8833E",
+              400: "#C5A059",
+              300: "#DEC082",
+              100: "#F7F1E3"
+            },
+            ivory: "#FAF8F5"
+          },
+          fontFamily: {
+            serif: ["'Cormorant Garamond'", "Georgia", "serif"],
+            sans: ["'Inter'", "system-ui", "-apple-system", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F5;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-slate-900">
+  <!-- Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 bg-navy-900 text-white border-b border-gold-500/40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <button type="button" onclick="navigateTo('dashboard')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-navy-800 border border-gold-400/70 flex items-center justify-center shrink-0">
+          <span class="font-serif-luxury text-lg font-extrabold text-gold-300">ESP</span>
+        </div>
+        <div>
+          <div class="font-serif-luxury text-lg sm:text-xl font-bold tracking-wide text-white group-hover:text-gold-300 transition">
+            ESP English Academy: Hospitality &amp; Cruise Context
+          </div>
+          <div class="text-[11px] text-gold-300 font-medium tracking-wider uppercase hidden sm:block">
+            Didactic &amp; Methodical English Course (Grammar • Patterns • Tenses • Sentences • Dialogue) • By Giyono Asfarrasyid
+          </div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="navigateTo('dashboard')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-500/30 transition">
+          English Units &amp; Tests
+        </button>
+        <button type="button" onclick="downloadAllUnitsPDF()" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-navy-950 transition">
+          Export Full Course PDF
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-root" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"></main>
+
+  <!-- Non-blocking Notification Banner -->
+  <div id="notice-banner" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-md rounded-2xl bg-navy-900 text-white border border-gold-400 shadow-2xl p-4">
+    <div class="flex items-start justify-between gap-3">
+      <div id="notice-message" class="text-xs sm:text-sm leading-relaxed text-ivory"></div>
+      <button type="button" onclick="hideNotice()" class="text-gold-300 hover:text-white text-xs font-bold px-2 py-1 rounded bg-navy-800">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="no-print bg-navy-900 text-slate-300 border-t border-gold-500/30 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div>
+        <strong class="text-gold-300">ESP English Academy</strong> — Didactic &amp; Methodical English for Hospitality &amp; Cruise Personnel • Authored by <strong class="text-white">Giyono Asfarrasyid</strong>
+      </div>
+      <div class="text-slate-400">
+        Step-by-Step Pedagogical Sequence • SOLO Taxonomy • Balanced 50-Item Pre-Test &amp; 100-Item Post-Test
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const AUTHOR_NAME = "Giyono Asfarrasyid";
+      const STORAGE_KEY = "esp_english_didactic_3tier_deploy_v1";
+
+      const CEFR_LEVELS = [
+        {
+          id: "basic",
+          label: "Level 1: Basic (CEFR A2–B1)",
+          shortLabel: "Basic",
+          badgeColor: "bg-sky-800 text-sky-100 border-sky-400/50",
+          focusSummary: "Core operational nouns/verbs, polite modal requests, ongoing career tracking ('I have been working at...'), routine Gerund 'How-To' habits, and clear Simple/Compound service sentences."
+        },
+        {
+          id: "intermediate",
+          label: "Level 2: Intermediate (CEFR B1–B2)",
+          shortLabel: "Intermediate",
+          badgeColor: "bg-indigo-800 text-indigo-100 border-indigo-400/50",
+          focusSummary: "STAR behavioral interview framing, LAST complaint handling, Gerund routine explanations, Passive Voice SOPs, First/Zero Conditionals, and multi-turn problem solving."
+        },
+        {
+          id: "advanced",
+          label: "Level 3: Advanced (CEFR B2–C1)",
+          shortLabel: "Advanced",
+          badgeColor: "bg-amber-800 text-amber-100 border-amber-400/50",
+          focusSummary: "Executive STAR & LAST mastery, Gerund-framed habitual procedures, Mandative Subjunctive, Mixed/Third & Inverted Conditionals, Participle Clauses, and USPH/SOLAS audit communication."
+        }
+      ];
+
+      const ENGLISH_UNITS = [
+        {
+          id: "front-office-purser",
+          code: "UNIT 01",
+          title: "Front Office & Purser Reception English",
+          targetRoles: "Front Desk Agents, Purser Officers, Concierges, Bell Attendants & Night Auditors",
+          didacticGoal: "Enable hospitality and cruise front-line personnel to handle arrivals, check-ins, folios, directions, STAR/LAST interview answers, and habitual 'How-To' routines using clear patterns, parts of speech, and accurate tenses.",
+          step1VocabPOS: {
+            nouns: [
+              { word: "reservation / booking", meaning: "confirmed room or cabin arrangement", collocation: "confirm a cabin reservation" },
+              { word: "folio / statement", meaning: "itemized guest billing record", collocation: "review the onboard folio" },
+              { word: "gangway / lobby", meaning: "ship boarding ramp / hotel entrance hall", collocation: "proceed down the gangway" }
+            ],
+            verbs: [
+              { word: "verify / check in", meaning: "confirm details / register an arriving guest", collocation: "verify passport details at check-in" },
+              { word: "assist / escort", meaning: "help a guest / guide them to a location", collocation: "escort VIP guests to the suite" },
+              { word: "settle / issue", meaning: "pay a balance / provide a keycard or receipt", collocation: "issue a replacement keycard" }
+            ],
+            adjectives: [
+              { word: "complimentary / valid", meaning: "free of charge / officially acceptable", collocation: "a complimentary welcome drink" },
+              { word: "confirmed / pending", meaning: "guaranteed / awaiting completion", collocation: "a confirmed shore excursion" }
+            ],
+            adverbs: [
+              { word: "promptly / politely", meaning: "quickly and on time / with courteous manners", collocation: "greet every guest promptly" },
+              { word: "courteously / clearly", meaning: "with respect / in an easy-to-understand way", collocation: "explain the schedule clearly" }
+            ]
+          },
+          step2Patterns: [
+            {
+              role: "Reception / Purser Desk (Ongoing Career & Routine How-To)",
+              function: "Ongoing Career Tracking & Habitual How-To with Gerunds",
+              formula: "I have been working at + [Property/Capacity] + and + handling check-in routines by + [Gerund V-ing].",
+              example: "I have been working at a 420-room city hotel after completing my hospitality certification, and I keep check-in accurate by verifying IDs, explaining folio rules clearly, and greeting every guest promptly.",
+              nonStandardContrast: "Use 'I have been working at...' for ongoing career growth rather than 'I worked at...', and use Gerunds ('by verifying...') for repeated 'How-To' habits rather than empty rhetoric."
+            },
+            {
+              role: "Bell / Luggage Attendant",
+              function: "Clear Spatial Directions & Escort Offer",
+              formula: "The + [Location/Facility] + is on + [Deck/Floor] + [prepositional phrase]. + Let me + [Verb] + you.",
+              example: "The Guest Relations Desk is on Deck 5 near the forward atrium. Let me escort you there right now.",
+              nonStandardContrast: "Use 'on Deck 5 / on the third floor' for levels and 'in the lobby / atrium' for enclosed spaces."
+            }
+          ],
+          step3GrammarTenses: [
+            {
+              tenseOrPoint: "Routine Action & Gerund ('V-ing' / 'By + V-ing') for Repeated How-To",
+              rule: "Gerund Subject / By + V-ing + Habitual Continuation (avoiding empty rhetoric)",
+              example: "Verifying passport details, checking room readiness, and walking guests through their folio are daily routines I keep doing every shift—not just one-off statements."
+            },
+            {
+              tenseOrPoint: "Present Perfect Continuous for Ongoing Career Tracking",
+              rule: "Subject + have/has + been + V-ing + since/for (active current role)",
+              example: "I have been working at a busy hospitality property since completing my training, building speed and accuracy before moving to my next role."
+            },
+            {
+              tenseOrPoint: "Present Continuous (Action Happening Right Now)",
+              rule: "Subject + am/is/are + Verb-ing",
+              example: "I am printing your updated folio right now while my colleague prepares your transfer."
+            },
+            {
+              tenseOrPoint: "Future with 'Will' (Immediate Offers & Promises)",
+              rule: "Subject + will + Base Verb",
+              example: "I will send a bell attendant to your room within five minutes to pick up your bags."
+            }
+          ],
+          step4Sentences: [
+            {
+              level: "1. Basic Simple Sentence",
+              structure: "Subject + Verb + Object + Time/Place.",
+              example: "The concierge books city tours every morning."
+            },
+            {
+              level: "2. Basic Compound Sentence",
+              structure: "Clause 1 + , and/but/so + Clause 2.",
+              example: "Your stateroom is ready early, so I can activate your SeaPass card right now."
+            },
+            {
+              level: "3. Basic Complex Sentence",
+              structure: "Main Clause + because/when/if + Dependent Clause.",
+              example: "Please let me know immediately if you need assistance with your luggage."
+            }
+          ],
+          step5Dialogues: [
+            {
+              scenario: "Basic Dialogue A — Embarkation & Hotel Check-In",
+              turns: [
+                { speaker: "Guest", line: "Hello, we just arrived and would like to check in to our room." },
+                { speaker: "Front Desk / Purser Staff", line: "Welcome! Good afternoon. May I have your last name and ID so I can pull up your reservation?" },
+                { speaker: "Guest", line: "It's Bennett—David Bennett." },
+                { speaker: "Front Desk / Purser Staff", line: "Thank you, Mr. Bennett. I have found your booking. Your room is ready, and I will give you your keycard right away." }
+              ],
+              substitutionDrill: "Drill: Replace 'check in to our room' with 'board the ship' or 'store our bags', and change 'Bennett' to 'Tanaka'."
+            },
+            {
+              scenario: "Basic Dialogue B — Folio Question & Assistance",
+              turns: [
+                { speaker: "Guest", line: "Excuse me, I see a small extra charge on my statement today." },
+                { speaker: "Guest Relations Staff", line: "I am happy to check that for you right now. Could you share your room number, please?" }
+              ],
+              substitutionDrill: "Drill: Practice changing 'extra charge' to 'spa booking' or 'laundry item'."
+            }
+          ]
+        },
+        {
+          id: "housekeeping-laundry",
+          code: "UNIT 02",
+          title: "Housekeeping, Sanitation & Laundry English",
+          targetRoles: "Stateroom/Room Attendants, Public Area Cleaners, Vomit Kit Responders & Laundry Staff",
+          didacticGoal: "Equip housekeeping and laundry personnel with clear English for knocking/announcing, cabin/room care, sanitation buckets and 100 ppm bleach routines, public area projects, vomit kit containment, and laundry/pressing tasks.",
+          step1VocabPOS: {
+            nouns: [
+              { word: "trolley / linen", meaning: "rolling service cart / sheets, pillowcases, and towels", collocation: "stock the housekeeping trolley with fresh linen" },
+              { word: "sanitizing bucket / bleach", meaning: "color-coded solution container / chlorine disinfectant", collocation: "prepare the white sanitizing bucket with 100 ppm bleach" },
+              { word: "stain / pressing", meaning: "unwanted mark on fabric / steam-ironing garments", collocation: "treat the stain before pressing" }
+            ],
+            verbs: [
+              { word: "knock / announce", meaning: "tap on the door / call out department name clearly", collocation: "knock firmly and announce 'Housekeeping'" },
+              { word: "sanitize / strip", meaning: "apply approved sanitizer for required contact time / remove used sheets", collocation: "strip used bed linen and collect trash" },
+              { word: "vacuum / polish", meaning: "clean carpets with suction / shine hard floors", collocation: "vacuum the cabin carpet and polish the floor" }
+            ],
+            adjectives: [
+              { word: "soiled / damp", meaning: "dirty or used / slightly wet", collocation: "separate soiled linen from clean stock" },
+              { word: "slippery / sanitized", meaning: "smooth and hazardous when wet / properly disinfected", collocation: "place a wet-floor sign on a slippery surface" }
+            ],
+            adverbs: [
+              { word: "thoroughly / carefully", meaning: "completely and in detail / with attention to safety", collocation: "clean the public bathroom thoroughly" },
+              { word: "immediately / safely", meaning: "right away / without risk or harm", collocation: "isolate the spill area immediately" }
+            ]
+          },
+          step2Patterns: [
+            {
+              role: "Stateroom / Room Attendant",
+              function: "Door Knock, Announcement & Service Request",
+              formula: "[Knock three times] + 'Housekeeping!' + May I + [Verb] + your + [cabin/room] + now?",
+              example: "Housekeeping! Good morning—may I service your cabin now, or would you prefer a later time?",
+              nonStandardContrast: "Never enter an occupied cabin or room without knocking, announcing your department, and waiting for a response."
+            },
+            {
+              role: "Public Area / Laundry Specialist",
+              function: "Safety Warning & Routine How-To Notice",
+              formula: "Please + [Verb] + carefully + because + we maintain our station by + [Gerund V-ing].",
+              example: "Please walk carefully because we maintain public safety by placing wet-floor signs, using color-coded buckets, and polishing the floor step by step.",
+              nonStandardContrast: "Pair every floor-wetting or project statement with a clear safety reason, warning sign, and habitual routine."
+            }
+          ],
+          step3GrammarTenses: [
+            {
+              tenseOrPoint: "Routine Gerund ('By + V-ing') for Habitual Cleaning & Sanitation",
+              rule: "Action + by + Gerund (V-ing) + repeated daily habit",
+              example: "I keep my cabin turnaround consistent every day by stripping linen first, checking the 100 ppm bleach test strip, and wiping high-touch surfaces thoroughly."
+            },
+            {
+              tenseOrPoint: "Present Continuous (Ongoing Cleaning & Project Work)",
+              rule: "Subject + am/is/are + Verb-ing",
+              example: "The public area team is shampooing the corridor carpet and using the vomit kit in the lounge."
+            },
+            {
+              tenseOrPoint: "Present Perfect (Task Completion Before Moving On)",
+              rule: "Subject + have/has + Past Participle (V3)",
+              example: "I have collected the trash, stripped the bed, and checked the bathroom supplies."
+            },
+            {
+              tenseOrPoint: "Modals of Obligation ('Must' / 'Have to')",
+              rule: "Subject + must/have to + Base Verb",
+              example: "Staff must wear protective gloves and check the 100 ppm bleach concentration every shift."
+            }
+          ],
+          step4Sentences: [
+            {
+              level: "1. Basic Simple Sentence",
+              structure: "Subject + Verb + Object + Location.",
+              example: "The attendant loads clean towels onto the trolley."
+            },
+            {
+              level: "2. Basic Compound Sentence",
+              structure: "Clause 1 + , and/but/so + Clause 2.",
+              example: "The guest placed a Do Not Disturb sign on the door, so I will return later."
+            },
+            {
+              level: "3. Basic Complex Sentence",
+              structure: "Main Clause + after/before/when + Dependent Clause.",
+              example: "We place wet-floor signs before we start mopping the public restroom."
+            }
+          ],
+          step5Dialogues: [
+            {
+              scenario: "Basic Dialogue A — Cabin Service & Linen/Amenity Request",
+              turns: [
+                { speaker: "Room / Stateroom Attendant", line: "Housekeeping! Good morning. May I clean your room now?" },
+                { speaker: "Guest", line: "Yes, please. Could you leave two extra bath towels and a robe?" },
+                { speaker: "Room / Stateroom Attendant", line: "Of course. I will put two fresh bath towels and a robe on the bed right away." },
+                { speaker: "Guest", line: "Thank you. I'll be back in about thirty minutes." }
+              ],
+              substitutionDrill: "Drill: Change 'two extra bath towels and a robe' to 'extra hangers and bottled water'."
+            },
+            {
+              scenario: "Basic Dialogue B — Vomit Kit / Spill & Public Area Caution",
+              turns: [
+                { speaker: "Guest", line: "Excuse me, there is a spill near the seating area." },
+                { speaker: "Public Area Attendant", line: "Thank you for letting me know. Please step over to this safe path while I bring the spill kit and clean it right now." }
+              ],
+              substitutionDrill: "Drill: Practice explaining 'cleaning the public bathroom' or 'shampooing the carpet' politely."
+            }
+          ]
+        },
+        {
+          id: "food-product-galley",
+          code: "UNIT 03",
+          title: "Food Product & Galley Kitchen English",
+          targetRoles: "Chefs, Cooks, Pastry/Prep Staff & Galley Stewards",
+          didacticGoal: "Build practical English for kitchen and galley teams to communicate ingredient names, cooking methods, food temperatures, allergen safety, and sanitation steps clearly and safely.",
+          step1VocabPOS: {
+            nouns: [
+              { word: "cutting board / thermometer", meaning: "food prep surface / temperature probe", collocation: "use a clean cutting board and probe thermometer" },
+              { word: "allergen / batch", meaning: "food that triggers allergies / quantity prepared at one time", collocation: "label every allergen batch clearly" },
+              { word: "chill / blast chiller", meaning: "cool food safely / rapid cooling unit", collocation: "move cooked food to the blast chiller" }
+            ],
+            verbs: [
+              { word: "chop / simmer", meaning: "cut into pieces / cook gently just below boiling", collocation: "chop the vegetables and simmer the stock" },
+              { word: "label / sanitize", meaning: "attach date and item tag / apply approved sanitizer", collocation: "label each container and sanitize the counter" },
+              { word: "discard / cool", meaning: "throw away unsafe food / lower food temperature", collocation: "discard any item out of temperature" }
+            ],
+            adjectives: [
+              { word: "raw / cooked", meaning: "uncooked / prepared with heat", collocation: "keep raw poultry separate from cooked dishes" },
+              { word: "fresh / hot", meaning: "recently prepared or received / at safe hot-holding heat", collocation: "serve hot soup at safe temperature" }
+            ],
+            adverbs: [
+              { word: "separately / accurately", meaning: "apart from other items / with exact measurement", collocation: "store allergen items separately" },
+              { word: "quickly / safely", meaning: "without delay / following food safety rules", collocation: "cool the sauce quickly and safely" }
+            ]
+          },
+          step2Patterns: [
+            {
+              role: "Cook / Prep Staff",
+              function: "Cross-Contamination & Allergen Alert",
+              formula: "This + [dish/batch] + contains + [allergen/ingredient]. + Please use + [tool/board].",
+              example: "This sauce contains dairy and nuts. Please use the clean purple board and separate utensils.",
+              nonStandardContrast: "State allergens clearly and specifically rather than saying 'maybe it's okay'."
+            },
+            {
+              role: "Galley Steward / Chef",
+              function: "Temperature & Batch Status Check",
+              formula: "The + [food item] + is at + [temperature] + and + [action/status].",
+              example: "The roasted chicken is at a safe hot temperature, and the next batch is ready in ten minutes.",
+              nonStandardContrast: "Specify whether a dish is cooked, cooling, or ready for service."
+            }
+          ],
+          step3GrammarTenses: [
+            {
+              tenseOrPoint: "Routine Gerund ('By + V-ing') for Habitual Prep & Safety",
+              rule: "Task + by + Gerund (V-ing) + repeated daily kitchen habit",
+              example: "I prevent cross-contamination every day by changing gloves, using color-coded boards, and checking temperatures with a sanitized probe."
+            },
+            {
+              tenseOrPoint: "Present Continuous (Active Cooking Right Now)",
+              rule: "Subject + am/is/are + Verb-ing",
+              example: "The chef is grilling the fish while I am preparing the side vegetables."
+            },
+            {
+              tenseOrPoint: "Present Perfect (Completed Prep & Cooling)",
+              rule: "Subject + have/has + Past Participle (V3)",
+              example: "I have labeled all prep containers and sanitized the prep table."
+            },
+            {
+              tenseOrPoint: "Future with 'Going to' / 'Will' (Upcoming Plating)",
+              rule: "Subject + am/is/are going to / will + Base Verb",
+              example: "We are going to send the main plates to the dining room in five minutes."
+            }
+          ],
+          step4Sentences: [
+            {
+              level: "1. Basic Simple Sentence",
+              structure: "Subject + Verb + Object.",
+              example: "The cook checks the cooler temperature every morning."
+            },
+            {
+              level: "2. Basic Compound Sentence",
+              structure: "Clause 1 + , and/but/so + Clause 2.",
+              example: "The soup is hot and ready, so we can plate it now."
+            },
+            {
+              level: "3. Basic Complex Sentence",
+              structure: "Main Clause + if/when/because + Dependent Clause.",
+              example: "We discard the food if the temperature stays in the danger zone too long."
+            }
+          ],
+          step5Dialogues: [
+            {
+              scenario: "Basic Dialogue A — Allergy & Special Order in the Galley/Kitchen",
+              turns: [
+                { speaker: "Dining Server", line: "Hi Chef, Table 12 has a guest with a seafood allergy. Is the risotto safe?" },
+                { speaker: "Chef / Cook", line: "Good catch. We will make a fresh portion in a clean pan with no seafood stock at all." },
+                { speaker: "Dining Server", line: "Great, how long will that take?" },
+                { speaker: "Chef / Cook", line: "About eight minutes. I am starting it right now." }
+              ],
+              substitutionDrill: "Drill: Change 'seafood allergy' to 'gluten-free request' or 'nut allergy'."
+            },
+            {
+              scenario: "Basic Dialogue B — Prep & Sanitation Check",
+              turns: [
+                { speaker: "Steward / Prep Helper", line: "I have cleaned the prep station and checked the sanitizer bucket." },
+                { speaker: "Supervisor", line: "Thank you. Please label the new trays before you put them in the chiller." }
+              ],
+              substitutionDrill: "Drill: Practice reporting 'diced the onions' or 'restocked the plates'."
+            }
+          ]
+        },
+        {
+          id: "food-service-dining",
+          code: "UNIT 04",
+          title: "Food Service, Dining Room & Buffet English",
+          targetRoles: "Waiters, Assistant Waiters, Buffet Attendants, Hosts & Room Service Servers",
+          didacticGoal: "Develop natural, polite English for greeting guests, taking and repeating orders, explaining dishes, serving at the table or buffet, and handling special requests smoothly.",
+          step1VocabPOS: {
+            nouns: [
+              { word: "course / appetizer", meaning: "part of a meal / first small dish before the main", collocation: "recommend a starter or main course" },
+              { word: "side dish / dietary note", meaning: "accompanying food / special eating requirement", collocation: "add a dietary note to the order" },
+              { word: "tray / buffet station", meaning: "serving carrier / self-service or staffed food counter", collocation: "carry the tray carefully to the table" }
+            ],
+            verbs: [
+              { word: "recommend / confirm", meaning: "suggest a dish / repeat back to be sure", collocation: "recommend the daily special and confirm the order" },
+              { word: "serve / clear", meaning: "bring food or drinks to guests / remove finished plates", collocation: "serve from the left and clear finished plates" },
+              { word: "accommodate / check on", meaning: "adjust for a guest's need / ask if everything is good", collocation: "check on the table after the first few bites" }
+            ],
+            adjectives: [
+              { word: "grilled / steamed", meaning: "cooked over direct heat / cooked with steam", collocation: "grilled salmon or steamed vegetables" },
+              { word: "spicy / mild", meaning: "hot with chili or spice / gentle and not hot", collocation: "a mild curry sauce on the side" }
+            ],
+            adverbs: [
+              { word: "politely / attentively", meaning: "courteously / paying close attention to guests", collocation: "greet guests warmly and attentively" },
+              { word: "carefully / shortly", meaning: "with care / in a short time", collocation: "your order will arrive shortly" }
+            ]
+          },
+          step2Patterns: [
+            {
+              role: "Waiter / Server",
+              function: "Taking & Repeating an Order Clearly",
+              formula: "May I + [start you with / take] + your + [order/drink]? + Just to confirm, + you would like + [item].",
+              example: "May I start you with something to drink? Just to confirm, you would like the grilled chicken with steamed vegetables.",
+              nonStandardContrast: "Repeating the order confirms accuracy before sending it to the kitchen."
+            },
+            {
+              role: "Buffet / Dining Attendant",
+              function: "Offering Help & Checking Satisfaction",
+              formula: "How is + [the dish/meal] + tasting? + Can I + [get/bring] + anything else for you?",
+              example: "How is your pasta tasting? Can I bring you any water or dessert menu?",
+              nonStandardContrast: "Approach when guests are not mid-bite, and keep questions warm and brief."
+            }
+          ],
+          step3GrammarTenses: [
+            {
+              tenseOrPoint: "Routine Gerund ('By + V-ing') for Habitual Dining Service",
+              rule: "Service Habit + by + Gerund (V-ing) + consistent shift practice",
+              example: "I keep my dining section smooth every service by repeating every order back, checking allergies early, and doing a two-minute check after the first bites."
+            },
+            {
+              tenseOrPoint: "Would Like + Noun / 'To + Verb' (Polite Ordering & Offers)",
+              rule: "Subject + would like + Noun / to + Base Verb",
+              example: "Would you like sparkling or still water today, and would you like to see the dessert menu?"
+            },
+            {
+              tenseOrPoint: "Present Continuous (Serving & Checking Right Now)",
+              rule: "Subject + am/is/are + Verb-ing",
+              example: "I am bringing your main course right now, and my partner is setting your table."
+            },
+            {
+              tenseOrPoint: "Present Perfect (Already Ordered / Sent)",
+              rule: "Subject + have/has + Past Participle (V3)",
+              example: "I have already sent your order to the kitchen, so it won't be long."
+            }
+          ],
+          step4Sentences: [
+            {
+              level: "1. Basic Simple Sentence",
+              structure: "Subject + Verb + Object.",
+              example: "The waiter places the bread plate on the left."
+            },
+            {
+              level: "2. Basic Compound Sentence",
+              structure: "Clause 1 + , and/but/so + Clause 2.",
+              example: "The fish is very popular tonight, and the chef prepares it fresh."
+            },
+            {
+              level: "3. Basic Complex Sentence",
+              structure: "Main Clause + if/because/when + Dependent Clause.",
+              example: "Please tell me if you prefer the dressing on the side."
+            }
+          ],
+          step5Dialogues: [
+            {
+              scenario: "Basic Dialogue A — Taking a Dining Order",
+              turns: [
+                { speaker: "Waiter / Server", line: "Good evening! Welcome to the dining room. Can I get you started with a drink?" },
+                { speaker: "Guest", line: "Yes, please. I'll have iced tea, and I'm ready to order the grilled salmon." },
+                { speaker: "Waiter / Server", line: "Sounds great. Just to confirm, that's an iced tea and the grilled salmon. Would you like rice or potatoes with that?" },
+                { speaker: "Guest", line: "Rice, please." }
+              ],
+              substitutionDrill: "Drill: Replace 'grilled salmon' and 'rice' with 'steak' and 'mashed potatoes'."
+            },
+            {
+              scenario: "Basic Dialogue B — Checking In Mid-Meal",
+              turns: [
+                { speaker: "Assistant Waiter", line: "Excuse me, how is everything tasting for you so far?" },
+                { speaker: "Guest", line: "Everything is delicious, thank you." }
+              ],
+              substitutionDrill: "Drill: Practice responding if a guest asks for 'more napkins' or 'another glass of water'."
+            }
+          ]
+        },
+        {
+          id: "beverage-bar-coffee",
+          code: "UNIT 05",
+          title: "Beverage, Bar & Specialty Coffee English",
+          targetRoles: "Bartenders, Baristas, Sommelier Helpers & Lounge Servers",
+          didacticGoal: "Provide practical English for bar and coffee staff to take drink orders, explain coffee/tea/cocktail/wine options, check preferences (ice, sweet, size, decaf), and keep service friendly and safe.",
+          step1VocabPOS: {
+            nouns: [
+              { word: "espresso / latte", meaning: "concentrated coffee shot / espresso with steamed milk", collocation: "prepare a double espresso or iced latte" },
+              { word: "mocktail / garnish", meaning: "non-alcoholic mixed drink / fruit or herb decoration", collocation: "garnish the mocktail with fresh lime" },
+              { word: "coaster / glass", meaning: "drink mat / drinking vessel", collocation: "place a coaster under every glass" }
+            ],
+            verbs: [
+              { word: "pour / stir", meaning: "flow liquid into a cup or glass / mix gently with a spoon", collocation: "pour over ice and stir gently" },
+              { word: "brew / steam", meaning: "make coffee or tea with hot water / heat milk with steam", collocation: "steam the milk smoothly for a cappuccino" },
+              { word: "offer / pace", meaning: "suggest an option / serve at a steady, safe speed", collocation: "offer water alongside the drink" }
+            ],
+            adjectives: [
+              { word: "iced / decaf", meaning: "served cold with ice / without caffeine", collocation: "an iced decaf Americano" },
+              { word: "sweet / citrusy", meaning: "sugary or fruit-sweet / tasting like lemon, lime, or orange", collocation: "a refreshing citrusy drink" }
+            ],
+            adverbs: [
+              { word: "lightly / generously", meaning: "in a small amount / in a full, welcoming amount", collocation: "lightly dusted with cocoa powder" },
+              { word: "responsibly / cheerfully", meaning: "with good judgment and care / in a bright, friendly way", collocation: "serve guests cheerfully and responsibly" }
+            ]
+          },
+          step2Patterns: [
+            {
+              role: "Barista",
+              function: "Clarifying Coffee Size, Milk & Temperature",
+              formula: "Would you like + [size] + [hot/iced] + [coffee drink] + with + [milk/alternative]?",
+              example: "Would you like a medium iced latte with oat milk, or hot?",
+              nonStandardContrast: "Asking size, hot/iced, and milk choice prevents remake delays during busy mornings."
+            },
+            {
+              role: "Bartender / Lounge Server",
+              function: "Suggesting Drinks & Offering Water",
+              formula: "I can make + [drink option] + for you. + Can I also bring you + [water/snack]?",
+              example: "I can make a fresh citrus mocktail or a classic spritz for you. Can I also bring you a glass of water?",
+              nonStandardContrast: "Keep descriptions simple and clear so guests can choose easily."
+            }
+          ],
+          step3GrammarTenses: [
+            {
+              tenseOrPoint: "Routine Gerund ('By + V-ing') for Habitual Bar & Coffee Prep",
+              rule: "Bar Routine + by + Gerund (V-ing) + repeated daily craft",
+              example: "I stay consistent behind the bar or espresso station by dialing in shots early, rinsing shakers between rounds, and offering water naturally."
+            },
+            {
+              tenseOrPoint: "Questions with 'Do you prefer / Would you like' (Offering Choices)",
+              rule: "Do you prefer + A or B? / Would you like + Noun?",
+              example: "Do you prefer your coffee black or with milk, and would you like a glass of water too?"
+            },
+            {
+              tenseOrPoint: "Present Continuous (Making Drinks Right Now)",
+              rule: "Subject + am/is/are + Verb-ing",
+              example: "I am steaming the milk now, so your cappuccino will be ready in a moment."
+            },
+            {
+              tenseOrPoint: "Future with 'Will' (Quick Service Delivery)",
+              rule: "Subject + will + Base Verb",
+              example: "I will bring your drink right over to your table as soon as it is ready."
+            }
+          ],
+          step4Sentences: [
+            {
+              level: "1. Basic Simple Sentence",
+              structure: "Subject + Verb + Object.",
+              example: "The barista grinds fresh beans for each espresso."
+            },
+            {
+              level: "2. Basic Compound Sentence",
+              structure: "Clause 1 + , and/but/so + Clause 2.",
+              example: "We have regular and decaf coffee, so you can choose either one."
+            },
+            {
+              level: "3. Basic Complex Sentence",
+              structure: "Main Clause + if/when/because + Dependent Clause.",
+              example: "Please let me know if you want less ice in your drink."
+            }
+          ],
+          step5Dialogues: [
+            {
+              scenario: "Basic Dialogue A — Ordering Coffee at the Café",
+              turns: [
+                { speaker: "Barista", line: "Good morning! What can I get started for you today?" },
+                { speaker: "Guest", line: "Hi, could I get a large iced latte, please?" },
+                { speaker: "Barista", line: "Sure thing. Would you like regular milk or a plant-based milk like soy or oat?" },
+                { speaker: "Guest", line: "Oat milk, please." }
+              ],
+              substitutionDrill: "Drill: Change 'large iced latte' to 'small hot cappuccino' and 'oat milk' to 'almond milk'."
+            },
+            {
+              scenario: "Basic Dialogue B — Lounge Drink & Water Offer",
+              turns: [
+                { speaker: "Bartender / Server", line: "Welcome to the lounge. Are you looking for something refreshing or warm tonight?" },
+                { speaker: "Guest", line: "Something refreshing with lime, please." }
+              ],
+              substitutionDrill: "Drill: Practice offering 'sparkling water' or 'a light snack' alongside the drink."
+            }
+          ]
+        },
+        {
+          id: "ship-safety-codes-inspections",
+          code: "UNIT 06",
+          title: "Ship Information, Safety, Codes & Inspections English",
+          targetRoles: "All Crew, Muster & Corridor Teams, Special Needs Escorts, Alpha/Stretcher Support & Inspection Readiness",
+          didacticGoal: "Equip crew and hospitality staff with clear, calm, accurate English for ship orientation, safety rules (fire doors, extinguishers, emergency signals), emergency roles (special needs, alpha, stretcher), and inspection readiness.",
+          step1VocabPOS: {
+            nouns: [
+              { word: "muster station / exit route", meaning: "assigned safety assembly point / marked path to safety", collocation: "guide guests to their assigned muster station" },
+              { word: "fire door / extinguisher", meaning: "safety door that blocks fire and smoke / portable fire-fighting unit", collocation: "keep fire doors closed and check the extinguisher" },
+              { word: "signal / announcement", meaning: "alarm sound or light / spoken message over the loudspeaker", collocation: "listen to the emergency signal and loudspeaker announcement" }
+            ],
+            verbs: [
+              { word: "guide / assist", meaning: "lead people safely along a route / help someone in need", collocation: "guide guests calmly and assist special-needs passengers" },
+              { word: "report / clear", meaning: "give a clear status update / make sure a path is free of obstacles", collocation: "report immediately to your post and clear the corridor" },
+              { word: "inspect / remain", meaning: "check for safety compliance / stay calm or in place", collocation: "inspect the area and remain calm" }
+            ],
+            adjectives: [
+              { word: "clear / safe", meaning: "unblocked and easy to see / free from danger", collocation: "keep the corridor clear and safe" },
+              { word: "assigned / urgent", meaning: "specifically given to a person or group / needing immediate attention", collocation: "proceed to your assigned station for an urgent check" }
+            ],
+            adverbs: [
+              { word: "calmly / immediately", meaning: "without panic / right away with no delay", collocation: "speak calmly and act immediately" },
+              { word: "safely / clearly", meaning: "in a secure manner / in an easy-to-hear way", collocation: "escort guests safely to the deck" }
+            ]
+          },
+          step2Patterns: [
+            {
+              role: "Muster / Corridor Crew",
+              function: "Calm Direction During Drills or Alarms",
+              formula: "Please stay calm. + Follow me + to + [muster station/exit] + via + [stairway/route].",
+              example: "Please stay calm. Follow me to Muster Station B via the forward stairs, and do not use the elevators.",
+              nonStandardContrast: "Use short, steady sentences and avoid shouting or confusing jargon when guiding guests."
+            },
+            {
+              role: "Special Needs / Alpha / Stretcher Support",
+              function: "Clear Role & Assistance Check",
+              formula: "I am here to help you + [Verb/Noun]. + Can I + [assist you with / escort you to] + [place/action]?",
+              example: "I am here to help you. Can I assist you to the safe waiting area and alert the medical team?",
+              nonStandardContrast: "Confirm how the guest prefers assistance before moving them."
+            }
+          ],
+          step3GrammarTenses: [
+            {
+              tenseOrPoint: "Routine Gerund ('By + V-ing') for Habitual Safety Readiness",
+              rule: "Safety Readiness + by + Gerund (V-ing) + ongoing crew habit",
+              example: "I stay ready for drills and inspections every shift by checking fire doors, knowing my muster route, and listening for loudspeaker instructions."
+            },
+            {
+              tenseOrPoint: "Clear Imperatives (Safety & Drill Instructions)",
+              rule: "Base Verb (Direct, Calm Command)",
+              example: "Walk, do not run, keep fire doors closed, and listen to the loudspeaker."
+            },
+            {
+              tenseOrPoint: "Present Continuous (Ongoing Safety & Inspection Tasks)",
+              rule: "Subject + am/is/are + Verb-ing",
+              example: "The Alpha and stretcher teams are responding, and officers are checking the safety equipment."
+            },
+            {
+              tenseOrPoint: "Modals of Ability & Duty ('Can' / 'Must')",
+              rule: "Subject + can/must + Base Verb",
+              example: "Every crew member must know their emergency duty and can help guests find the nearest exit."
+            }
+          ],
+          step4Sentences: [
+            {
+              level: "1. Basic Simple Sentence",
+              structure: "Subject + Verb + Object/Place.",
+              example: "Fire doors block fire and smoke between zones."
+            },
+            {
+              level: "2. Basic Compound Sentence",
+              structure: "Clause 1 + , and/so + Clause 2.",
+              example: "The alarm sounds, and the loudspeaker gives further instructions."
+            },
+            {
+              level: "3. Basic Complex Sentence",
+              structure: "Main Clause + when/if/while + Dependent Clause.",
+              example: "We assist guests with special needs first when a drill or alert begins."
+            }
+          ],
+          step5Dialogues: [
+            {
+              scenario: "Basic Dialogue A — Emergency Signal & Guest Guidance",
+              turns: [
+                { speaker: "Guest", line: "Excuse me, what does that alarm mean, and where should we go?" },
+                { speaker: "Crew Member", line: "Please stay calm. The signal means we follow our safety procedure and listen to the loudspeaker. I will guide you to your muster station right now." },
+                { speaker: "Guest", line: "Should we take the elevator?" },
+                { speaker: "Crew Member", line: "No, please use the stairs. Let's walk together safely." }
+              ],
+              substitutionDrill: "Drill: Practice guiding a guest to 'Deck 4 aft stairs' or 'the safe lounge'."
+            },
+            {
+              scenario: "Basic Dialogue B — Special Needs & Team Support",
+              turns: [
+                { speaker: "Special Needs Assistant", line: "Hello, I am assigned to help you during this drill. How can I make moving easier for you?" },
+                { speaker: "Guest", line: "Thank you. Walking slowly and using the handrail helps me most." }
+              ],
+              substitutionDrill: "Drill: Practice coordinating 'stretcher team' or 'Alpha medical support' clearly."
+            }
+          ]
+        }
+      ];
+
+      function getUnitTierContent(unit, levelId) {
+        if (levelId === "basic") {
+          return {
+            levelLabel: "Basic Tier (CEFR A2–B1) — Foundation, Ongoing Career Tracking & Routine Gerunds",
+            didacticGoal: unit.didacticGoal,
+            step1VocabPOS: unit.step1VocabPOS,
+            step2Patterns: unit.step2Patterns,
+            step3GrammarTenses: unit.step3GrammarTenses,
+            step4Sentences: unit.step4Sentences,
+            step5Dialogues: unit.step5Dialogues
+          };
+        }
+
+        if (levelId === "intermediate") {
+          return {
+            levelLabel: "Intermediate Tier (CEFR B1–B2) — STAR Interviews, LAST Recovery & Gerund Routines",
+            didacticGoal: `At the Intermediate level, ${unit.targetRoles} apply STAR behavioral answers with ongoing career continuity ('I have been working at...'), LAST complaint resolution (Listen, Apologize, Solve, Thank), habitual Gerund 'How-To' phrasing, indirect questions, and Passive Voice SOPs.`,
+            step1VocabPOS: {
+              nouns: [
+                ...unit.step1VocabPOS.nouns.slice(0, 3),
+                { word: "discrepancy / variance", meaning: "unexpected difference between records and actual status", collocation: "resolve a billing or inventory discrepancy" },
+                { word: "protocol / compliance", meaning: "mandatory standard operating rule / full adherence", collocation: "maintain strict USPH/SOLAS compliance" }
+              ],
+              verbs: [
+                ...unit.step1VocabPOS.verbs.slice(0, 3),
+                { word: "escalate / coordinate", meaning: "refer an issue to a supervisor / organize joint action", collocation: "coordinate with the duty supervisor" },
+                { word: "document / log", meaning: "record official timestamps, readings, or actions", collocation: "document corrective actions in the logbook" }
+              ],
+              adjectives: [
+                ...unit.step1VocabPOS.adjectives.slice(0, 2),
+                { word: "mandatory / preventative", meaning: "required by rule / designed to stop incidents before occurring", collocation: "mandatory preventative sanitation" },
+                { word: "uninterrupted / seamless", meaning: "continuous without delay or friction", collocation: "deliver seamless guest recovery" }
+              ],
+              adverbs: [
+                ...unit.step1VocabPOS.adverbs.slice(0, 2),
+                { word: "systematically", meaning: "following an organized, repeatable method", collocation: "inspect every zone systematically" },
+                { word: "proactively", meaning: "acting in advance before a complaint escalates", collocation: "communicate delays proactively" }
+              ]
+            },
+            step2Patterns: unit.step2Patterns.map(p => ({
+              role: `${p.role} (Intermediate — STAR & LAST)`,
+              function: `STAR Career Continuity & LAST Recovery — ${p.function}`,
+              formula: `I have been working at + [Workplace] + and resolve issues using LAST by + [Gerund V-ing].`,
+              example: `I have been working at a busy hospitality property since finishing my training, and I handle service hiccups by listening calmly, apologizing sincerely, solving the issue fast, and thanking the guest.`,
+              nonStandardContrast: `Frame ongoing career experience with 'I have been working at...' and repeated 'How-To' execution with Gerunds ('by listening..., by checking...') rather than one-off statements.`
+            })),
+            step3GrammarTenses: [
+              {
+                tenseOrPoint: "Routine Gerund ('By + V-ing') vs. One-Off Purpose Rhetoric",
+                rule: "Habitual Action + by + Gerund (V-ing) + repeated daily practice",
+                example: "I keep my daily execution reliable by preparing tools ahead, following checklists every shift, and verifying results as an ongoing habit."
+              },
+              {
+                tenseOrPoint: "Passive Voice in Standard Operating Procedures",
+                rule: "Subject + am/is/are/was/were + Past Participle (V3) + (by Agent)",
+                example: "All high-touch surfaces are sanitized with calibrated solution, and every reading is recorded in the shift log."
+              },
+              {
+                tenseOrPoint: "Present Perfect Continuous (Ongoing Career & Duration)",
+                rule: "have / has + been + V-ing + for/since",
+                example: "I have been working in active service for over two years, building stronger speed, responsibility, and guest confidence."
+              },
+              {
+                tenseOrPoint: "First & Zero Conditionals (Operational Cause & Contingency)",
+                rule: "If + Present Simple, Subject + will/can/should + Base Verb",
+                example: "If an irregularity is detected during inspection, the attendant immediately isolates the item and notifies the supervisor."
+              }
+            ],
+            step4Sentences: [
+              {
+                level: "1. Intermediate Simple Sentence (Participial & Prepositional Expansion)",
+                structure: "Subject + Verb + Object + Prepositional Phrase of Manner/Purpose.",
+                example: "The senior specialist verified all compliance readings systematically prior to the morning briefing."
+              },
+              {
+                level: "2. Intermediate Compound Sentence (Correlative & Conjunctive Adverb)",
+                structure: "Clause 1 + ; therefore / however / consequently, + Clause 2.",
+                example: "Peak embarkation and check-in traffic increased unexpectedly; therefore, we opened two additional priority counters."
+              },
+              {
+                level: "3. Intermediate Complex Sentence (Relative + Adverbial Clause)",
+                structure: "Main Clause + Relative Clause (which/who) + Adverbial Clause (while/so that).",
+                example: "We assigned a dedicated coordinator who updated every waiting guest while the technical team completed the final clearance."
+              }
+            ],
+            step5Dialogues: [
+              {
+                scenario: `Intermediate Dialogue A — STAR Interview & Ongoing Career Tracking (${unit.code})`,
+                turns: [
+                  { speaker: "Interviewer", line: "Tell me about your current role and how you handle daily procedures." },
+                  { speaker: "Candidate", line: "I have been working at a high-volume property since completing my hospitality training and certification. Every shift, I keep my work consistent by preparing my tools first, following standard steps carefully, and checking every detail before moving on." },
+                  { speaker: "Interviewer", line: "What happens when a guest raises a complaint?" },
+                  { speaker: "Candidate", line: "I use LAST—listening without interrupting, apologizing genuinely, solving the problem practically, and thanking the guest for letting us know." }
+                ],
+                substitutionDrill: "Drill: Practice answering with 'I have been working at...' + Gerund ('by + V-ing') for your specific role."
+              },
+              {
+                scenario: `Intermediate Dialogue B — Shift Handover & Compliance Briefing (${unit.code})`,
+                turns: [
+                  { speaker: "Incoming Supervisor", line: "Walk me through the status of your station and any pending exceptions before we open." },
+                  { speaker: "Intermediate Staff Specialist", line: "All standard checks have been completed and logged. Two items required corrective action earlier, so they were isolated, re-verified, and cleared according to protocol." }
+                ],
+                substitutionDrill: "Drill: Convert active SOP sentences into Passive Voice ('We verified the logs' -> 'The logs were verified and filed')."
+              }
+            ]
+          };
+        }
+
+        // ADVANCED TIER (CEFR B2–C1)
+        return {
+          levelLabel: "Advanced Tier (CEFR B2–C1) — Executive STAR/LAST, Routine Gerunds & Audit Mastery",
+          didacticGoal: `At the Advanced level, senior ${unit.targetRoles} combine ongoing career trajectory ('I have been working at...'), structured STAR behavioral stories, LAST service recovery, habitual Gerund 'How-To' articulation, Mandative Subjunctive, Mixed/Third & Inverted Conditionals, and Participle Clauses for cruise and luxury hotel roles.`,
+          step1VocabPOS: {
+            nouns: [
+              { word: "containment / mitigation", meaning: "rapid isolation of a risk / reduction of operational impact", collocation: "execute immediate risk mitigation" },
+              { word: "traceability / audit trail", meaning: "complete verifiable chain of records and accountability", collocation: "maintain an unbroken audit trail" },
+              { word: "remediation / restitution", meaning: "root-cause correction / fair gesture restoring guest goodwill", collocation: "offer proportional service restitution" },
+              { word: "jurisdiction / mandate", meaning: "legal authority of port/flag state / compulsory regulatory rule", collocation: "comply with port-state and USPH mandates" },
+              { word: "contingency / protocol", meaning: "pre-planned backup response / formal operational standard", collocation: "activate our emergency contingency protocol" }
+            ],
+            verbs: [
+              { word: "substantiate / corroborate", meaning: "provide concrete evidence to prove compliance", collocation: "substantiate sanitation logs with test readings" },
+              { word: "de-escalate / pacify", meaning: "reduce tension and restore calm dialogue", collocation: "de-escalate a high-emotion complaint" },
+              { word: "rectify / remediate", meaning: "correct a systemic flaw permanently", collocation: "rectify the root cause immediately" },
+              { word: "expedite / streamline", meaning: "accelerate priority processing / eliminate bottlenecks", collocation: "expedite clearance for special-needs guests" },
+              { word: "safeguard / uphold", meaning: "protect health and safety / maintain strict standards", collocation: "uphold zero-tolerance safety standards" }
+            ],
+            adjectives: [
+              { word: "unequivocal / stringent", meaning: "crystal clear without ambiguity / rigorous and strict", collocation: "stringent regulatory enforcement" },
+              { word: "calibrated / verifiable", meaning: "precision-adjusted / provable through objective records", collocation: "verifiable calibration benchmarks" },
+              { word: "untenable / compromised", meaning: "unacceptable to continue / exposed to risk or contamination", collocation: "discard any compromised batch" },
+              { word: "diplomatic / empathetic", meaning: "tactful under pressure / genuinely attuned to guest feelings", collocation: "a diplomatic, solution-focused response" }
+            ],
+            adverbs: [
+              { word: "unequivocally", meaning: "clearly and without leaving room for doubt", collocation: "state safety boundaries unequivocally" },
+              { word: "meticulously", meaning: "with extreme attention to every detail", collocation: "document every step meticulously" },
+              { word: "expeditiously", meaning: "with speed and executive efficiency", collocation: "resolve the bottleneck expeditiously" }
+            ]
+          },
+          step2Patterns: unit.step2Patterns.map(p => ({
+            role: `${p.role} (Advanced)`,
+            function: `Diplomatic Hedging & Concession — ${p.function}`,
+            formula: `While I completely appreciate + [Guest Concern], + [Policy/Safety Reality] + requires that we + [Subjunctive Base Verb].`,
+            example: `While I completely appreciate how eager you are to proceed, international safety regulations require that we verify full clearance before granting access.`,
+            nonStandardContrast: `Notice the mandative subjunctive after 'require that we + bare infinitive' ('require that we verify', not 'verifies/verified').`
+          })),
+          step3GrammarTenses: [
+            {
+              tenseOrPoint: "Routine Gerund Mastery for Habitual Operational Craft",
+              rule: "Sustaining standards by + Gerund (V-ing) + Gerund (V-ing) + Gerund (V-ing)",
+              example: "I sustain high readiness across every shift by calibrating equipment early, coaching junior staff, and logging every checkpoint accurately."
+            },
+            {
+              tenseOrPoint: "Mandative Subjunctive (Regulatory & Policy Mandates)",
+              rule: "Main Clause (require/mandate/insist/essential that) + Subject + Base Verb (V1)",
+              example: "USPH and SOLAS standards mandate that every crew member keep fire doors closed and verify sanitizer concentrations prior to use."
+            },
+            {
+              tenseOrPoint: "Third & Mixed Conditionals (Root-Cause & Audit Reflection)",
+              rule: "If + Past Perfect (had + V3), Subject + would have + V3 / would + Base Verb",
+              example: "Had the variance not been caught during the pre-shift audit, it would have compromised our inspection readiness today."
+            },
+            {
+              tenseOrPoint: "Inverted Conditionals ('Had...', 'Should...') for Formal Register",
+              rule: "Should + Subject + Base Verb, Main Clause / Had + Subject + V3, Main Clause",
+              example: "Should any guest exhibit acute symptoms or should an alarm sound, initiate isolation and escort procedures without delay."
+            }
+          ],
+          step4Sentences: [
+            {
+              level: "1. Advanced Simple Sentence (Nominalization & Academic Register)",
+              structure: "Abstract Noun Phrase + Transitive Verb + Precise Complement.",
+              example: "Immediate containment coupled with transparent guest communication prevented escalation across the entire division."
+            },
+            {
+              level: "2. Advanced Compound Sentence (Balanced Concession & Resolution)",
+              structure: "Clause 1 + ; nevertheless / nonetheless, + Clause 2.",
+              example: "Port clearance authorities imposed an unexpected security sweep; nonetheless, our coordinated wave-boarding strategy preserved on-time departure."
+            },
+            {
+              level: "3. Advanced Complex Sentence (Inverted Conditional + Participle Clause)",
+              structure: "Should/Had + Clause, Subject + Main Verb + , + V-ing + Result.",
+              example: "Should an unexpected service bottleneck arise during peak operations, senior specialists intervene immediately, safeguarding both regulatory compliance and guest trust."
+            }
+          ],
+          step5Dialogues: [
+            {
+              scenario: `Advanced Dialogue A — Executive De-Escalation Under Regulatory Constraint (${unit.code})`,
+              turns: [
+                { speaker: "VIP Guest", line: "I'm a top-tier loyalty member, and I expect an exception to this restriction right now!" },
+                { speaker: "Senior Specialist (Advanced)", line: "While I genuinely value your loyalty and appreciate why this feels inconvenient, port-state and safety regulations mandate that we enforce this standard uniformly without exception. What I can do immediately is arrange an alternative priority accommodation so your plans remain uninterrupted." },
+                { speaker: "VIP Guest", line: "I appreciate your professionalism and the alternative you've arranged." },
+                { speaker: "Senior Specialist (Advanced)", line: "Thank you for your understanding. Having already coordinated with the duty manager, I will escort you there personally right now." }
+              ],
+              substitutionDrill: "Drill: Practice diplomatic concession ('While I appreciate..., regulations mandate that we + Base Verb. What I can do immediately is...')."
+            },
+            {
+              scenario: `Advanced Dialogue B — External Inspector / Auditor Defense (${unit.code})`,
+              turns: [
+                { speaker: "USPH / Coast Guard Inspector", line: "Walk me through your corrective action when a critical threshold is breached during peak service." },
+                { speaker: "Senior Specialist (Advanced)", line: "Should a reading ever fall outside acceptable parameters, the affected station is suspended immediately, compromised items are discarded or re-processed, and root-cause verification is logged with timestamps before service resumes." }
+              ],
+              substitutionDrill: "Drill: Replace 'If a reading falls...' with formal Inverted Conditional 'Should a reading ever fall...'."
+            }
+          ]
+        };
+      }
+
+      function enrichTierDepth(unit, levelId, baseTier) {
+        const tierObj = CEFR_LEVELS.find(l => l.id === levelId) || CEFR_LEVELS[0];
+        const extraNouns = [
+          { word: "handover / briefing", meaning: "structured shift transition & alignment meeting", collocation: `conduct a clear ${tierObj.shortLabel.toLowerCase()} shift briefing` },
+          { word: "checkpoint / threshold", meaning: "mandatory quality or safety verification point", collocation: "verify every operational checkpoint on schedule" }
+        ];
+        const extraVerbs = [
+          { word: "reassure / prioritize", meaning: "calm guest concern / rank urgent tasks first", collocation: "reassure guests and prioritize urgent requests" },
+          { word: "reconcile / inspect", meaning: "match records accurately / check for readiness", collocation: "inspect the station before guest arrival" }
+        ];
+        const extraAdjectives = [
+          { word: "timely / courteous", meaning: "delivered on schedule / respectful and attentive", collocation: "timely and courteous service delivery" }
+        ];
+        const extraAdverbs = [
+          { word: "accurately / consistently", meaning: "without error / the same way every time", collocation: "apply standards consistently across every shift" }
+        ];
+
+        const extraGrammar = [
+          {
+            tenseOrPoint: "Past Simple vs. Present Perfect (Completed Time vs. Current Impact)",
+            rule: "Past Simple (V2 + finished time) vs. Present Perfect (have/has + V3 + present relevance)",
+            example: `The guest checked in at 14:00 yesterday, and we have already sent the welcome amenity to the room.`
+          },
+          {
+            tenseOrPoint: "Modal Verbs of Politeness & Necessity ('Could / Would / Should / Must')",
+            rule: "Subject + Modal + Base Verb (no 'to' after core modals)",
+            example: `Could you confirm your preferred time, and would you like us to inform the supervisor?`
+          }
+        ];
+
+        const extraDialogues = [
+          {
+            scenario: `Extended Role Dialogue C — Sea vs. Land Shift Adaptation (${unit.code} • ${tierObj.shortLabel})`,
+            turns: [
+              { speaker: "Junior Team Member", line: "On a cruise ship versus a land hotel, how should I adjust my wording when an unexpected delay happens?" },
+              { speaker: `${unit.targetRoles.split(",")[0].trim()}`, line: "Keep the tone calm and transparent in both settings, state what we are doing right now, and give a clear next update time so the guest feels supported." }
+            ],
+            substitutionDrill: `Drill (${tierObj.shortLabel}): Adapt the response to a cruise turnaround delay first, then to a busy land hotel check-in or dining rush.`
+          }
+        ];
+
+        return {
+          ...baseTier,
+          step1VocabPOS: {
+            nouns: [...baseTier.step1VocabPOS.nouns, ...extraNouns],
+            verbs: [...baseTier.step1VocabPOS.verbs, ...extraVerbs],
+            adjectives: [...baseTier.step1VocabPOS.adjectives, ...extraAdjectives],
+            adverbs: [...baseTier.step1VocabPOS.adverbs, ...extraAdverbs]
+          },
+          step3GrammarTenses: [...baseTier.step3GrammarTenses, ...extraGrammar],
+          step5Dialogues: [...baseTier.step5Dialogues, ...extraDialogues]
+        };
+      }
+
+      function getEnrichedUnitTierContent(unit, levelId) {
+        const raw = getUnitTierContent(unit, levelId);
+        return enrichTierDepth(unit, levelId, raw);
+      }
+
+      function renderEnglishUnitRubricAndSOLO(unit, levelId) {
+        const tierObj = CEFR_LEVELS.find(l => l.id === levelId) || CEFR_LEVELS[0];
+        return `
+          <div class="rounded-2xl border border-navy-800/35 bg-ivory p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Step 6 • Didactic Assessment Rubric &amp; SOLO Taxonomy (${escapeAttr(tierObj.shortLabel)})</span>
+                <h3 class="font-serif-luxury text-lg sm:text-xl font-bold text-navy-900">${escapeAttr(unit.code)} [${escapeAttr(tierObj.label)}] — Communicative &amp; Grammatical Rubric</h3>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-gold-100 text-gold-600">Target Competency: &ge; 13 / 16 (81%)</span>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 p-2">
+              <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+                <thead>
+                  <tr class="bg-navy-900 text-white">
+                    <th class="p-2.5 border border-slate-300">Language Dimension</th>
+                    <th class="p-2.5 border border-slate-300">4 — Exemplary (Extended Abstract)</th>
+                    <th class="p-2.5 border border-slate-300">3 — Proficient (Relational)</th>
+                    <th class="p-2.5 border border-slate-300">2 — Developing (Multi-Structural)</th>
+                    <th class="p-2.5 border border-slate-300">1 — Beginning (Uni / Pre-Structural)</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-700">
+                  <tr>
+                    <td class="p-2.5 border border-slate-200 font-bold text-navy-900">1. Vocabulary &amp; Parts of Speech</td>
+                    <td class="p-2.5 border border-slate-200">Uses precise role nouns, verbs, adjectives, and adverbs naturally in full collocations.</td>
+                    <td class="p-2.5 border border-slate-200">Uses target role vocabulary and parts of speech accurately in standard tasks.</td>
+                    <td class="p-2.5 border border-slate-200">Recalls isolated terms but occasionally confuses word forms (noun vs. verb/adj).</td>
+                    <td class="p-2.5 border border-slate-200">Limited vocabulary; relies on non-technical or incorrect words.</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-2.5 border border-slate-200 font-bold text-navy-900">2. Grammar, Patterns &amp; Tenses</td>
+                    <td class="p-2.5 border border-slate-200">Controls modals, prepositions, imperatives, passive, and tenses effortlessly across shifts.</td>
+                    <td class="p-2.5 border border-slate-200">Applies target sentence patterns and tenses accurately with rare minor slips.</td>
+                    <td class="p-2.5 border border-slate-200">Follows memorized formulas but mixes tenses or prepositions in unscripted prompts.</td>
+                    <td class="p-2.5 border border-slate-200">Frequent grammar and tense errors that obscure meaning or timeline.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border border-slate-200 font-bold text-navy-900">3. Sentence Construction</td>
+                    <td class="p-2.5 border border-slate-200">Combines simple, compound, and complex clauses smoothly to explain procedures and reasons.</td>
+                    <td class="p-2.5 border border-slate-200">Produces clear simple, compound, and complex sentences accurately.</td>
+                    <td class="p-2.5 border border-slate-200">Produces simple sentences well but struggles to link compound/complex clauses.</td>
+                    <td class="p-2.5 border border-slate-200">Produces fragmented or incomplete phrases instead of full sentences.</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-2.5 border border-slate-200 font-bold text-navy-900">4. Role Dialogue &amp; Pragmatics</td>
+                    <td class="p-2.5 border border-slate-200">Adapts polite, empathetic, and safety tone fluidly to unfamiliar sea/land guest scenarios.</td>
+                    <td class="p-2.5 border border-slate-200">Performs role dialogues clearly, politely, and accurately with natural turn-taking.</td>
+                    <td class="p-2.5 border border-slate-200">Delivers basic scripted lines but sounds overly direct or hesitant when responding.</td>
+                    <td class="p-2.5 border border-slate-200">Unable to sustain role dialogue or uses abrupt/impolite phrasing.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 p-2">
+              <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+                <thead>
+                  <tr class="bg-navy-800 text-gold-300">
+                    <th class="p-2 border border-slate-300">SOLO Taxonomy Stage</th>
+                    <th class="p-2 border border-slate-300">Didactic Language Learning Indicator (${escapeAttr(unit.code)})</th>
+                  </tr>
+                </thead>
+                <tbody class="text-slate-700">
+                  <tr>
+                    <td class="p-2 border border-slate-200 font-bold">1. Pre-Structural</td>
+                    <td class="p-2 border border-slate-200">Uses disconnected words without grammatical structure or misses the communicative purpose.</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-2 border border-slate-200 font-bold text-sky-900">2. Uni-Structural</td>
+                    <td class="p-2 border border-slate-200">Identifies one vocabulary word, part of speech, or memorized greeting in isolation.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 font-bold text-indigo-900">3. Multi-Structural</td>
+                    <td class="p-2 border border-slate-200">Uses multiple separate patterns, tenses, or vocabulary items without linking cause, time, or tone.</td>
+                  </tr>
+                  <tr class="bg-slate-50/70">
+                    <td class="p-2 border border-slate-200 font-bold text-emerald-900">4. Relational</td>
+                    <td class="p-2 border border-slate-200">Integrates vocabulary, parts of speech, tenses, and compound/complex clauses into coherent role dialogue.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 font-bold text-gold-600">5. Extended Abstract</td>
+                    <td class="p-2 border border-slate-200">Transfers ${escapeAttr(tierObj.shortLabel)}-level grammatical and pragmatic mastery to unexpected guest complaints, safety emergencies, or sea/land shifts.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function generateEnglishQuestions(unitId, levelId, count) {
+        const unit = ENGLISH_UNITS.find(u => u.id === unitId) || ENGLISH_UNITS[0];
+        const tier = getEnrichedUnitTierContent(unit, levelId);
+        const tierObj = CEFR_LEVELS.find(l => l.id === levelId) || CEFR_LEVELS[0];
+        const pool = [];
+
+        tier.step1VocabPOS.nouns.forEach(n => {
+          pool.push({
+            skill: `[${tierObj.shortLabel}] Vocabulary & Parts of Speech (Noun)`,
+            prompt: `In ${unit.title} (${tierObj.shortLabel}), a staff member says: "Please ${n.collocation} before the shift ends." What does the noun "${n.word}" mean in this context?`,
+            correct: `It functions as a noun meaning ${n.meaning} in daily workplace communication.`,
+            distractors: [
+              `It functions as an adverb describing how fast staff walk down a corridor.`,
+              `It functions as a past-tense verb meaning to cancel a guest reservation.`,
+              `It functions as a preposition showing movement between two deck levels.`
+            ],
+            rationale: `"${n.word}" is a ${tierObj.shortLabel}-tier domain noun meaning ${n.meaning} (collocation: "${n.collocation}").`
+          });
+        });
+
+        tier.step1VocabPOS.verbs.forEach(v => {
+          pool.push({
+            skill: `[${tierObj.shortLabel}] Vocabulary & Parts of Speech (Verb)`,
+            prompt: `Identify the correct part of speech and meaning of "${v.word}" in the ${tierObj.shortLabel} operational phrase "${v.collocation}".`,
+            correct: `"${v.word}" is an action verb meaning to ${v.meaning} during service.`,
+            distractors: [
+              `"${v.word}" is a plural noun naming a piece of heavy cleaning machinery.`,
+              `"${v.word}" is a descriptive adjective referring to an expired food label.`,
+              `"${v.word}" is a coordinating conjunction joining two independent clauses.`
+            ],
+            rationale: `"${v.word}" is a transitive action verb used in "${v.collocation}".`
+          });
+        });
+
+        tier.step1VocabPOS.adjectives.forEach(a => {
+          pool.push({
+            skill: `[${tierObj.shortLabel}] Vocabulary & Parts of Speech (Adjective)`,
+            prompt: `In the ${tierObj.shortLabel} phrase "${a.collocation}", which function does the adjective "${a.word}" serve?`,
+            correct: `It modifies the noun by specifying that it is ${a.meaning} in this setting.`,
+            distractors: [
+              `It acts as a main verb showing a completed action from last week.`,
+              `It acts as a coordinating conjunction connecting two separate sentences.`,
+              `It acts as a question word asking about arrival time or deck number.`
+            ],
+            rationale: `"${a.word}" is an adjective meaning ${a.meaning} in "${a.collocation}".`
+          });
+        });
+
+        tier.step1VocabPOS.adverbs.forEach(adv => {
+          pool.push({
+            skill: `[${tierObj.shortLabel}] Vocabulary & Parts of Speech (Adverb)`,
+            prompt: `Why is the adverb "${adv.word}" effective in the ${tierObj.shortLabel} instruction "${adv.collocation}"?`,
+            correct: `It qualifies the action by indicating it is done ${adv.meaning}.`,
+            distractors: [
+              `It replaces the subject noun phrase to shorten the service greeting.`,
+              `It converts a present-tense statement into a past-tense complaint.`,
+              `It names a physical piece of equipment stored in the service pantry.`
+            ],
+            rationale: `"${adv.word}" is an adverb meaning ${adv.meaning} in "${adv.collocation}".`
+          });
+        });
+
+        tier.step2Patterns.forEach(pat => {
+          pool.push({
+            skill: `[${tierObj.shortLabel}] Sentence Pattern (${pat.role})`,
+            prompt: `At the ${tierObj.shortLabel} level, a ${pat.role} performs "${pat.function}" using "${pat.formula}". Which sentence is grammatically accurate and professionally polite?`,
+            correct: pat.example,
+            distractors: [
+              pat.nonStandardContrast,
+              `You must doing this task right now because I am telling you quickly.`,
+              `Where is go your luggage or room when you are finish checking today?`
+            ],
+            rationale: `Matches the ${tierObj.shortLabel} target formula "${pat.formula}" with accurate word order and register.`
+          });
+        });
+
+        tier.step3GrammarTenses.forEach(gr => {
+          pool.push({
+            skill: `[${tierObj.shortLabel}] Grammar & Tenses (${gr.tenseOrPoint})`,
+            prompt: `Which sentence correctly applies ${gr.tenseOrPoint} (${gr.rule}) in a ${tierObj.shortLabel} hospitality/cruise scenario?`,
+            correct: gr.example,
+            distractors: [
+              `Yesterday I am check the log and tomorrow I have verified the room already.`,
+              `The staff is check every station now while guests was arriving yesterday.`,
+              `If you will settled your folio tonight, you could departed yesterday morning.`
+            ],
+            rationale: `Demonstrates accurate ${tierObj.shortLabel} verb morphology and time reference for ${gr.tenseOrPoint}.`
+          });
+        });
+
+        tier.step4Sentences.forEach(st => {
+          pool.push({
+            skill: `[${tierObj.shortLabel}] Sentence Construction (${st.level})`,
+            prompt: `Select the well-formed ${st.level} following the structure "${st.structure}".`,
+            correct: st.example,
+            distractors: [
+              `Because the guest arrived early and waiting in the lobby without keycard.`,
+              `Inspecting the cabin quickly, the trolley outside, and fresh towels ready.`,
+              `Although we apologized sincerely, but the charge was still remaining wrong.`
+            ],
+            rationale: `Follows "${st.structure}" without sentence fragments or double-conjunction errors.`
+          });
+        });
+
+        tier.step5Dialogues.forEach(dlg => {
+          const guestTurn = dlg.turns[0];
+          const staffTurn = dlg.turns[1];
+          pool.push({
+            skill: `[${tierObj.shortLabel}] Role Dialogue (${dlg.scenario})`,
+            prompt: `In ${dlg.scenario}, the speaker says: "${guestTurn.line}" Which response by ${staffTurn.speaker} is the most natural, grammatical, and polite?`,
+            correct: staffTurn.line,
+            distractors: [
+              `That is not my responsibility right now, so please ask someone else at another desk.`,
+              `I am not knowing what happened, and you must wait here until tomorrow morning.`,
+              `Why did you not read the sign yourself before asking me this question today?`
+            ],
+            rationale: `Uses ${tierObj.shortLabel}-appropriate polite register, tense control, and role vocabulary.`
+          });
+        });
+
+        const scenarioModes = [
+          { mode: "Cruise Ship Scenario", shiftCue: "onboard voyage operations" },
+          { mode: "Land Hotel Scenario", shiftCue: "land property operations" },
+          { mode: "Peak Service Recovery", shiftCue: "high-volume guest interaction" },
+          { mode: "Shift Handover & Briefing", shiftCue: "team coordination & accuracy" }
+        ];
+
+        const questions = [];
+        for (let i = 0; i < count; i++) {
+          const base = pool[i % pool.length];
+          const cycle = Math.floor(i / pool.length);
+          const modeObj = scenarioModes[i % scenarioModes.length];
+          const qNum = i + 1;
+          const built = buildBalancedOptions(base.correct, base.distractors);
+          const cycleNote = cycle > 0 ? ` • Variation ${cycle + 1}` : "";
+
+          questions.push({
+            id: `${unitId}-${levelId}-${count}-${qNum}`,
+            number: qNum,
+            unitTitle: `${unit.title} (${tierObj.shortLabel})`,
+            skill: base.skill,
+            contextTag: `${modeObj.mode}${cycleNote}`,
+            prompt: `[${tierObj.shortLabel} • Item #${qNum} • ${modeObj.mode} (${modeObj.shiftCue})] ${base.prompt}`,
+            options: built.options,
+            correctIndex: built.correctIndex,
+            rationale: `${base.rationale} Applied to ${modeObj.shiftCue}.`
+          });
+        }
+
+        return questions;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              view: "dashboard",
+              activeUnitId: parsed.activeUnitId || ENGLISH_UNITS[0].id,
+              activeLevelId: parsed.activeLevelId || "basic",
+              activeTest: null,
+              results: parsed.results || {}
+            };
+          }
+        } catch (e) {}
+        return {
+          view: "dashboard",
+          activeUnitId: ENGLISH_UNITS[0].id,
+          activeLevelId: "basic",
+          activeTest: null,
+          results: {}
+        };
+      }
+
+      let appState = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              activeUnitId: appState.activeUnitId,
+              activeLevelId: appState.activeLevelId,
+              results: appState.results
+            })
+          );
+        } catch (e) {}
+      }
+
+      function getTrackKey(unitId, levelId) {
+        return `${unitId}::${levelId || "basic"}`;
+      }
+
+      function getUnitLevelResult(unitId, levelId) {
+        const key = getTrackKey(unitId, levelId);
+        if (!appState.results[key]) {
+          appState.results[key] = { preTest: null, postTest: null };
+        }
+        return appState.results[key];
+      }
+
+      function isPostTestUnlocked(unitId, levelId) {
+        const res = getUnitLevelResult(unitId, levelId);
+        return Boolean(res.preTest && typeof res.preTest.percentage === "number");
+      }
+
+      function setActiveLevel(levelId) {
+        appState.activeLevelId = levelId;
+        saveState();
+        renderApp();
+      }
+
+      function navigateTo(viewName, unitId = null, levelId = null) {
+        if (unitId) appState.activeUnitId = unitId;
+        if (levelId) appState.activeLevelId = levelId;
+        appState.view = viewName;
+        if (viewName !== "test") appState.activeTest = null;
+        saveState();
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openUnit(unitId, levelId = null) {
+        navigateTo("unit", unitId, levelId || appState.activeLevelId);
+      }
+
+      function startTest(unitId, levelId, testType) {
+        const unit = ENGLISH_UNITS.find(u => u.id === unitId) || ENGLISH_UNITS[0];
+        const tierObj = CEFR_LEVELS.find(l => l.id === levelId) || CEFR_LEVELS[0];
+        if (testType === "post" && !isPostTestUnlocked(unitId, levelId)) {
+          showNotice(`Complete the 50-item ${tierObj.shortLabel} Pre-Test for ${unit.code} first to unlock the 100-item ${tierObj.shortLabel} Post-Test.`);
+          return;
+        }
+        const count = testType === "pre" ? 50 : 100;
+        appState.activeUnitId = unitId;
+        appState.activeLevelId = levelId;
+        appState.activeTest = {
+          unitId,
+          levelId,
+          levelLabel: tierObj.label,
+          unitTitle: `${unit.code}: ${unit.title}`,
+          testType,
+          label: testType === "pre" ? `50-Item ${tierObj.shortLabel} English Pre-Test` : `100-Item ${tierObj.shortLabel} English Post-Test`,
+          questions: generateEnglishQuestions(unitId, levelId, count),
+          answers: {},
+          submittedResult: null
+        };
+        appState.view = "test";
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function selectOption(qIndex, optIndex) {
+        if (!appState.activeTest || appState.activeTest.submittedResult) return;
+        appState.activeTest.answers[qIndex] = optIndex;
+        const container = document.getElementById(`q-card-${qIndex}`);
+        if (container) {
+          const btns = container.querySelectorAll("[data-opt-idx]");
+          btns.forEach(b => {
+            const idx = Number(b.getAttribute("data-opt-idx"));
+            const badge = b.querySelector("span:first-child");
+            if (idx === optIndex) {
+              b.className = "w-full text-left p-3.5 rounded-xl border-2 border-navy-900 bg-gold-100 text-navy-950 font-semibold text-xs sm:text-sm transition flex items-start gap-3";
+              if (badge) badge.className = "w-6 h-6 rounded-full bg-navy-950 text-gold-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5";
+            } else {
+              b.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-gold-400 bg-white text-slate-700 text-xs sm:text-sm transition flex items-start gap-3";
+              if (badge) badge.className = "w-6 h-6 rounded-full bg-navy-900 text-gold-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5";
+            }
+          });
+        }
+        const counter = document.getElementById("answered-counter");
+        if (counter && appState.activeTest) {
+          counter.textContent = `${Object.keys(appState.activeTest.answers).length} / ${appState.activeTest.questions.length} Answered`;
+        }
+      }
+
+      function submitActiveTest() {
+        const test = appState.activeTest;
+        if (!test) return;
+
+        const total = test.questions.length;
+        const answered = Object.keys(test.answers).length;
+        if (answered < total) {
+          showNotice(`Please answer all ${total} questions before submitting (${answered}/${total} answered).`);
+          return;
+        }
+
+        let correctCount = 0;
+        const reviewItems = test.questions.map((q, idx) => {
+          const chosenIdx = test.answers[idx];
+          const chosenOpt = q.options[chosenIdx] || { label: "-", text: "Unanswered" };
+          const correctOpt = q.options[q.correctIndex] || { label: "A", text: "" };
+          const isCorrect = chosenIdx === q.correctIndex;
+          if (isCorrect) correctCount++;
+
+          return {
+            number: q.number,
+            skill: q.skill,
+            prompt: q.prompt,
+            chosenLabel: chosenOpt.label,
+            chosenText: chosenOpt.text,
+            correctLabel: correctOpt.label,
+            correctText: correctOpt.text,
+            isCorrect,
+            rationale: q.rationale
+          };
+        });
+
+        const percentage = Math.round((correctCount / total) * 100);
+        const summary = {
+          correctCount,
+          total,
+          percentage,
+          passed: percentage >= 75,
+          submittedAt: new Date().toISOString(),
+          reviewItems
+        };
+
+        const res = getUnitLevelResult(test.unitId, test.levelId);
+        if (test.testType === "pre") res.preTest = summary;
+        else res.postTest = summary;
+        saveState();
+
+        test.submittedResult = summary;
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function escapeAttr(val) {
+        return String(val === undefined || val === null ? "" : val)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function showNotice(msg) {
+        const banner = document.getElementById("notice-banner");
+        const textEl = document.getElementById("notice-message");
+        if (!banner || !textEl) return;
+        textEl.textContent = msg;
+        banner.classList.remove("hidden");
+      }
+
+      function hideNotice() {
+        const banner = document.getElementById("notice-banner");
+        if (banner) banner.classList.add("hidden");
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function normalizeBalancedOptionLength(text, targetLen) {
+        let s = String(text || "").trim();
+        if (s.length > targetLen + 18) {
+          s = s.slice(0, targetLen + 15).trim() + ".";
+        }
+        const fillers = [
+          " in standard daily hospitality and maritime service workflows.",
+          " across both cruise ship and land hotel operational shifts.",
+          " while following established duty routines and guest care norms."
+        ];
+        let fIdx = 0;
+        while (s.length < targetLen - 12 && fIdx < fillers.length) {
+          if (/[.!?]$/.test(s)) {
+            s = s.slice(0, -1) + fillers[fIdx];
+          } else {
+            s = s + fillers[fIdx];
+          }
+          fIdx++;
+        }
+        return s;
+      }
+
+      function buildBalancedOptions(correctText, distractors) {
+        const rawList = [
+          { text: String(correctText || ""), isCorrect: true },
+          ...distractors.slice(0, 3).map(d => ({ text: String(d || ""), isCorrect: false }))
+        ];
+        const maxLen = Math.max(...rawList.map(item => item.text.length), 68);
+        const balanced = rawList.map(item => ({
+          text: normalizeBalancedOptionLength(item.text, Math.min(maxLen, 145)),
+          isCorrect: item.isCorrect
+        }));
+        const shuffled = shuffleArray(balanced);
+        const letters = ["A", "B", "C", "D"];
+        let correctIndex = 0;
+        const options = shuffled.map((item, idx) => {
+          if (item.isCorrect) correctIndex = idx;
+          return { label: letters[idx], text: item.text };
+        });
+        return { options, correctIndex };
+      }
+
+      function buildUnitPrintableHTML(unit, singleLevelId = null) {
+        const levelsToPrint = singleLevelId
+          ? CEFR_LEVELS.filter(l => l.id === singleLevelId)
+          : CEFR_LEVELS;
+
+        return levelsToPrint.map(lvl => {
+          const tier = getEnrichedUnitTierContent(unit, lvl.id);
+          return `
+            <div style="page-break-after:always;margin-bottom:24px;">
+              <div style="background:#0B192C;color:#fff;padding:16px 20px;border-radius:10px;border-bottom:4px solid #C5A059;">
+                <div style="color:#DEC082;font-size:11px;font-weight:bold;">${escapeAttr(unit.code)} • ${escapeAttr(lvl.label.toUpperCase())}</div>
+                <h1 style="margin:4px 0;color:#fff;">${escapeAttr(unit.title)}</h1>
+                <div style="font-size:12px;color:#E2E8F0;">Target Roles: ${escapeAttr(unit.targetRoles)} • Author: ${escapeAttr(AUTHOR_NAME)}</div>
+              </div>
+              <p><strong>Didactic Objective (${escapeAttr(lvl.shortLabel)}):</strong> ${escapeAttr(tier.didacticGoal)}</p>
+              <h3>Step 1: Vocabulary &amp; Parts of Speech</h3>
+              <p><strong>Nouns:</strong> ${tier.step1VocabPOS.nouns.map(x => `${escapeAttr(x.word)} (${escapeAttr(x.meaning)})`).join("; ")}</p>
+              <p><strong>Verbs:</strong> ${tier.step1VocabPOS.verbs.map(x => `${escapeAttr(x.word)} (${escapeAttr(x.meaning)})`).join("; ")}</p>
+              <p><strong>Adjectives:</strong> ${tier.step1VocabPOS.adjectives.map(x => `${escapeAttr(x.word)} (${escapeAttr(x.meaning)})`).join("; ")}</p>
+              <p><strong>Adverbs:</strong> ${tier.step1VocabPOS.adverbs.map(x => `${escapeAttr(x.word)} (${escapeAttr(x.meaning)})`).join("; ")}</p>
+              <h3>Step 2: Sentence Patterns by Role</h3>
+              <ul>${tier.step2Patterns.map(p => `<li><strong>[${escapeAttr(p.role)}]</strong> <code>${escapeAttr(p.formula)}</code> &rarr; "${escapeAttr(p.example)}"</li>`).join("")}</ul>
+              <h3>Step 3: Grammar &amp; Tenses in Action</h3>
+              <ul>${tier.step3GrammarTenses.map(g => `<li><strong>${escapeAttr(g.tenseOrPoint)}</strong> (${escapeAttr(g.rule)}): "${escapeAttr(g.example)}"</li>`).join("")}</ul>
+              <h3>Step 4: Sentence Construction Progression</h3>
+              <ul>${tier.step4Sentences.map(s => `<li><strong>${escapeAttr(s.level)}:</strong> "${escapeAttr(s.example)}"</li>`).join("")}</ul>
+              <h3>Step 5: Role-Based Dialogues</h3>
+              ${tier.step5Dialogues.map(d => `
+                <div style="border:1px solid #CBD5E1;padding:10px;border-radius:8px;margin:8px 0;">
+                  <strong>${escapeAttr(d.scenario)}</strong>
+                  ${d.turns.map(t => `<p style="margin:4px 0;"><strong>${escapeAttr(t.speaker)}:</strong> "${escapeAttr(t.line)}"</p>`).join("")}
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }).join("");
+      }
+
+      function openPrintSheet(titleText, bodyHtml) {
+        const win = window.open("", "_blank");
+        if (!win) {
+          showNotice("Pop-up blocked by browser. Please allow pop-ups to export the PDF.");
+          return;
+        }
+        win.document.open();
+        win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeAttr(titleText)}</title><style>body{font-family:Arial,sans-serif;margin:24px;line-height:1.5;color:#0F172A;}@media print{.no-print{display:none;}}</style></head><body><button class="no-print" onclick="window.print()">Print / Save PDF</button>${bodyHtml}</body></html>`);
+        win.document.close();
+        setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 300);
+      }
+
+      function downloadUnitPDF(unitId, levelId = null) {
+        const unit = ENGLISH_UNITS.find(u => u.id === unitId) || ENGLISH_UNITS[0];
+        const suffix = levelId ? ` (${levelId.toUpperCase()})` : " (ALL 3 TIERS)";
+        openPrintSheet(`${unit.code} - ${unit.title}${suffix}`, buildUnitPrintableHTML(unit, levelId));
+      }
+
+      function downloadAllUnitsPDF() {
+        const all = ENGLISH_UNITS.map(u => buildUnitPrintableHTML(u, null)).join("");
+        openPrintSheet("ESP Hospitality & Cruise English Curriculum (3 Tiers)", all);
+      }
+
+      function renderLevelSwitcherBar(activeLevelId, onChangeFnName) {
+        return `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${CEFR_LEVELS.map(lvl => {
+              const isActive = lvl.id === activeLevelId;
+              return `
+                <button type="button" onclick="${onChangeFnName}('${escapeAttr(lvl.id)}')" class="text-left p-4 rounded-2xl border-2 transition ${isActive ? "border-gold-400 bg-navy-900 text-white shadow-md" : "border-slate-200 bg-white hover:border-gold-400 text-navy-900"}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${lvl.badgeColor}">${escapeAttr(lvl.shortLabel)}</span>
+                    <span class="text-[11px] font-bold ${isActive ? "text-gold-300" : "text-slate-400"}">${isActive ? "Active Tier" : "Select Tier"}</span>
+                  </div>
+                  <div class="font-serif-luxury text-lg font-bold mt-2 ${isActive ? "text-white" : "text-navy-900"}">${escapeAttr(lvl.label)}</div>
+                  <p class="text-[11px] mt-1 leading-relaxed ${isActive ? "text-slate-300" : "text-slate-600"}">${escapeAttr(lvl.focusSummary)}</p>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      function renderDashboardView() {
+        const activeLvl = CEFR_LEVELS.find(l => l.id === appState.activeLevelId) || CEFR_LEVELS[0];
+        const totalTracks = ENGLISH_UNITS.length * CEFR_LEVELS.length;
+        let preDone = 0;
+        let postDone = 0;
+        ENGLISH_UNITS.forEach(u => {
+          CEFR_LEVELS.forEach(l => {
+            const r = getUnitLevelResult(u.id, l.id);
+            if (r.preTest) preDone++;
+            if (r.postTest) postDone++;
+          });
+        });
+
+        return `
+          <section class="rounded-3xl bg-navy-900 text-white border border-gold-500/40 p-6 sm:p-8 shadow-lg mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div class="space-y-2.5 max-w-3xl">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-navy-800 text-gold-300 border border-gold-400/40">
+                  3-Tier Didactic &amp; Methodical English Course (Basic • Intermediate • Advanced)
+                </span>
+                <h1 class="font-serif-luxury text-2xl sm:text-4xl font-bold text-white leading-tight">
+                  English for Hospitality &amp; Cruise Personnel
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Authored by <strong class="text-gold-300">${escapeAttr(AUTHOR_NAME)}</strong>. Structured across <strong>Basic (CEFR A2–B1)</strong>, <strong>Intermediate (CEFR B1–B2)</strong>, and <strong>Advanced (CEFR B2–C1)</strong> tiers—progressing systematically through <strong>Step 1: Vocabulary &amp; Parts of Speech</strong> &rarr; <strong>Step 2: Role Patterns</strong> &rarr; <strong>Step 3: Functional Grammar &amp; Tenses</strong> &rarr; <strong>Step 4: Simple, Compound &amp; Complex Sentences</strong> &rarr; <strong>Step 5: Role Dialogues &amp; Drills</strong> &rarr; <strong>Step 6: Rubrics, SOLO Taxonomy, 50-Item Pre-Test &amp; 100-Item Post-Test</strong>.
+                </p>
+              </div>
+              <div class="grid grid-cols-3 gap-3 shrink-0">
+                <div class="rounded-2xl bg-navy-800 border border-gold-500/30 p-3.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold text-gold-300">${totalTracks}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Unit-Tiers (6&times;3)</div>
+                </div>
+                <div class="rounded-2xl bg-navy-800 border border-gold-500/30 p-3.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold text-emerald-300">${preDone}/${totalTracks}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Pre-Tests (50)</div>
+                </div>
+                <div class="rounded-2xl bg-navy-800 border border-gold-500/30 p-3.5 text-center">
+                  <div class="text-xl sm:text-2xl font-extrabold text-sky-300">${postDone}/${totalTracks}</div>
+                  <div class="text-[11px] text-slate-300 mt-0.5">Post-Tests (100)</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="mb-7 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-navy-900">Select Proficiency Tier (Applies Across All 6 Units &amp; Assessments):</div>
+            ${renderLevelSwitcherBar(appState.activeLevelId, "setActiveLevel")}
+          </section>
+
+          <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            ${ENGLISH_UNITS.map(unit => {
+              const tier = getEnrichedUnitTierContent(unit, activeLvl.id);
+              const res = getUnitLevelResult(unit.id, activeLvl.id);
+              const unlocked = isPostTestUnlocked(unit.id, activeLvl.id);
+              const prePct = res.preTest ? `${res.preTest.percentage}%` : "Not Taken";
+              const postPct = res.postTest ? `${res.postTest.percentage}%` : unlocked ? "Unlocked" : "Locked";
+
+              return `
+                <article class="rounded-2xl bg-white border border-slate-200 hover:border-gold-400 shadow-xs flex flex-col justify-between p-5 sm:p-6 transition">
+                  <div class="space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-navy-900 text-gold-300">${escapeAttr(unit.code)}</span>
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${activeLvl.badgeColor}">${escapeAttr(activeLvl.shortLabel)} Tier</span>
+                    </div>
+
+                    <div>
+                      <h2 class="font-serif-luxury text-xl sm:text-2xl font-bold text-navy-900">${escapeAttr(unit.title)}</h2>
+                      <p class="text-xs font-medium text-gold-600 mt-0.5">${escapeAttr(tier.levelLabel)}</p>
+                    </div>
+
+                    <div class="rounded-xl bg-ivory border border-gold-300/60 p-3.5 text-xs text-slate-700 space-y-1.5">
+                      <div><strong class="text-navy-900">Personnel Roles:</strong> ${escapeAttr(unit.targetRoles)}</div>
+                      <div><strong class="text-navy-900">${escapeAttr(activeLvl.shortLabel)} Goal:</strong> ${escapeAttr(tier.didacticGoal)}</div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                      <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                        <div class="text-[11px] text-slate-500">${escapeAttr(activeLvl.shortLabel)} Pre-Test (50)</div>
+                        <div class="font-extrabold text-navy-900 mt-0.5">${escapeAttr(prePct)}</div>
+                      </div>
+                      <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+                        <div class="text-[11px] text-slate-500">${escapeAttr(activeLvl.shortLabel)} Post-Test (100)</div>
+                        <div class="font-extrabold ${unlocked ? "text-emerald-700" : "text-slate-400"} mt-0.5">${escapeAttr(postPct)}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pt-5 mt-5 border-t border-slate-100 space-y-2">
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" onclick="openUnit('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}')" class="px-3 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+                        Open ${escapeAttr(activeLvl.shortLabel)} Unit
+                      </button>
+                      <button type="button" onclick="downloadUnitPDF('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}')" class="px-3 py-2.5 rounded-xl bg-ivory hover:bg-gold-100 text-navy-900 border border-gold-400 text-xs font-bold transition">
+                        Export ${escapeAttr(activeLvl.shortLabel)} PDF
+                      </button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" onclick="startTest('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}', 'pre')" class="px-3 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition">
+                        Pre-Test (50)
+                      </button>
+                      <button type="button" onclick="startTest('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}', 'post')" class="px-3 py-2.5 rounded-xl ${unlocked ? "bg-emerald-700 hover:bg-emerald-600 text-white" : "bg-slate-200 text-slate-500 cursor-not-allowed"} text-xs font-extrabold transition">
+                        ${unlocked ? "Post-Test (100)" : "Locked Post-Test"}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </section>
+        `;
+      }
+
+      function renderUnitView() {
+        const unit = ENGLISH_UNITS.find(u => u.id === appState.activeUnitId) || ENGLISH_UNITS[0];
+        const activeLvl = CEFR_LEVELS.find(l => l.id === appState.activeLevelId) || CEFR_LEVELS[0];
+        const tier = getEnrichedUnitTierContent(unit, activeLvl.id);
+        const res = getUnitLevelResult(unit.id, activeLvl.id);
+        const unlocked = isPostTestUnlocked(unit.id, activeLvl.id);
+
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="navigateTo('dashboard')" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs sm:text-sm font-semibold transition">
+                &larr; Back to All English Units
+              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="downloadUnitPDF('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 text-xs sm:text-sm font-bold transition">
+                  Download ${escapeAttr(activeLvl.shortLabel)} PDF
+                </button>
+                <button type="button" onclick="downloadUnitPDF('${escapeAttr(unit.id)}', null)" class="px-4 py-2 rounded-xl bg-white hover:bg-gold-100 text-navy-900 border border-gold-400 text-xs sm:text-sm font-bold transition">
+                  Download All 3 Tiers PDF
+                </button>
+                <button type="button" onclick="startTest('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}', 'pre')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs sm:text-sm font-extrabold transition">
+                  ${escapeAttr(activeLvl.shortLabel)} Pre-Test (50)
+                </button>
+                <button type="button" onclick="startTest('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}', 'post')" class="px-4 py-2 rounded-xl ${unlocked ? "bg-emerald-700 hover:bg-emerald-600 text-white" : "bg-slate-200 text-slate-500 cursor-not-allowed"} text-xs sm:text-sm font-extrabold transition">
+                  ${unlocked ? `${escapeAttr(activeLvl.shortLabel)} Post-Test (100)` : "Post-Test Locked"}
+                </button>
+              </div>
+            </div>
+
+            ${renderLevelSwitcherBar(activeLvl.id, "setActiveLevel")}
+
+            <section class="rounded-3xl bg-navy-900 text-white border border-gold-500/40 p-6 sm:p-8 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-navy-800 text-gold-300 border border-gold-400/40">${escapeAttr(unit.code)} • ${escapeAttr(activeLvl.label)}</span>
+                <span class="text-xs text-gold-300 font-semibold">Author: ${escapeAttr(AUTHOR_NAME)}</span>
+              </div>
+              <h1 class="font-serif-luxury text-2xl sm:text-4xl font-bold text-white">${escapeAttr(unit.title)}</h1>
+              <p class="text-xs sm:text-sm text-gold-300 font-medium">${escapeAttr(tier.levelLabel)}</p>
+              <div class="rounded-2xl bg-navy-800/90 border border-gold-400/30 p-4 text-xs sm:text-sm text-ivory space-y-1.5">
+                <div><strong class="text-gold-300">Target Personnel Roles:</strong> ${escapeAttr(unit.targetRoles)}</div>
+                <div><strong class="text-gold-300">Didactic &amp; Communicative Goal (${escapeAttr(activeLvl.shortLabel)}):</strong> ${escapeAttr(tier.didacticGoal)}</div>
+              </div>
+            </section>
+
+            <!-- STEP 1: VOCABULARY & PARTS OF SPEECH -->
+            <section class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Step 1 • Lexical Foundation (${escapeAttr(activeLvl.shortLabel)})</span>
+                <h2 class="font-serif-luxury text-2xl font-bold text-navy-900">Vocabulary Building &amp; Parts of Speech</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="rounded-xl bg-ivory border border-slate-200 p-4 space-y-2">
+                  <div class="font-bold text-navy-900">Nouns (Objects, Documents &amp; Locations)</div>
+                  <ul class="space-y-1.5 text-slate-700">
+                    ${tier.step1VocabPOS.nouns.map(n => `<li><strong>${escapeAttr(n.word)}</strong> — ${escapeAttr(n.meaning)} <span class="text-navy-800 font-medium">[e.g., "${escapeAttr(n.collocation)}"]</span></li>`).join("")}
+                  </ul>
+                </div>
+                <div class="rounded-xl bg-ivory border border-slate-200 p-4 space-y-2">
+                  <div class="font-bold text-navy-900">Verbs (Operational Actions)</div>
+                  <ul class="space-y-1.5 text-slate-700">
+                    ${tier.step1VocabPOS.verbs.map(v => `<li><strong>${escapeAttr(v.word)}</strong> — ${escapeAttr(v.meaning)} <span class="text-navy-800 font-medium">[e.g., "${escapeAttr(v.collocation)}"]</span></li>`).join("")}
+                  </ul>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+                  <div class="font-bold text-navy-900">Adjectives (Condition &amp; Quality Qualifiers)</div>
+                  <ul class="space-y-1.5 text-slate-700">
+                    ${tier.step1VocabPOS.adjectives.map(a => `<li><strong>${escapeAttr(a.word)}</strong> — ${escapeAttr(a.meaning)} <span class="text-navy-800 font-medium">[e.g., "${escapeAttr(a.collocation)}"]</span></li>`).join("")}
+                  </ul>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+                  <div class="font-bold text-navy-900">Adverbs (Manner, Order &amp; Timing)</div>
+                  <ul class="space-y-1.5 text-slate-700">
+                    ${tier.step1VocabPOS.adverbs.map(adv => `<li><strong>${escapeAttr(adv.word)}</strong> — ${escapeAttr(adv.meaning)} <span class="text-navy-800 font-medium">[e.g., "${escapeAttr(adv.collocation)}"]</span></li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <!-- STEP 2: BASIC SENTENCE PATTERNS & STRUCTURE -->
+            <section class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Step 2 • Syntactic Formulas (${escapeAttr(activeLvl.shortLabel)})</span>
+                <h2 class="font-serif-luxury text-2xl font-bold text-navy-900">Sentence Patterns by Personnel Role</h2>
+              </div>
+              <div class="space-y-3">
+                ${tier.step2Patterns.map(pat => `
+                  <div class="rounded-xl bg-ivory border border-gold-300/70 p-4 space-y-1.5 text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-bold text-navy-900">${escapeAttr(pat.role)} — ${escapeAttr(pat.function)}</span>
+                      <code class="px-2.5 py-0.5 rounded bg-navy-900 text-gold-300 text-xs">${escapeAttr(pat.formula)}</code>
+                    </div>
+                    <p class="text-slate-800 font-medium">Model Sentence: "${escapeAttr(pat.example)}"</p>
+                    <p class="text-xs text-slate-600"><em>Didactic Note:</em> ${escapeAttr(pat.nonStandardContrast)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+
+            <!-- STEP 3: FUNCTIONAL GRAMMAR & TENSES IN ACTION -->
+            <section class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Step 3 • Time, Mood &amp; Form (${escapeAttr(activeLvl.shortLabel)})</span>
+                <h2 class="font-serif-luxury text-2xl font-bold text-navy-900">Functional Grammar &amp; Tenses in Action</h2>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-navy-900 text-white">
+                      <th class="p-3 border border-slate-300">Grammar / Tense Focus</th>
+                      <th class="p-3 border border-slate-300">Form / Rule</th>
+                      <th class="p-3 border border-slate-300">Workplace Model Example</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-slate-700">
+                    ${tier.step3GrammarTenses.map(gr => `
+                      <tr>
+                        <td class="p-3 border border-slate-200 font-bold text-navy-900">${escapeAttr(gr.tenseOrPoint)}</td>
+                        <td class="p-3 border border-slate-200 font-mono text-xs text-navy-800">${escapeAttr(gr.rule)}</td>
+                        <td class="p-3 border border-slate-200">"${escapeAttr(gr.example)}"</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- STEP 4: SENTENCE CONSTRUCTION PROGRESSION -->
+            <section class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Step 4 • Clause Progression (${escapeAttr(activeLvl.shortLabel)})</span>
+                <h2 class="font-serif-luxury text-2xl font-bold text-navy-900">Sentence Construction: Simple &rarr; Compound &rarr; Complex</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                ${tier.step4Sentences.map(st => `
+                  <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2">
+                    <div class="font-bold text-navy-900">${escapeAttr(st.level)}</div>
+                    <div class="text-xs font-mono text-gold-600">${escapeAttr(st.structure)}</div>
+                    <p class="text-slate-800">"${escapeAttr(st.example)}"</p>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+
+            <!-- STEP 5: ROLE-BASED DIALOGUES & SUBSTITUTION DRILLS -->
+            <section class="rounded-2xl bg-white border-2 border-gold-400/80 p-6 sm:p-8 space-y-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Step 5 • Communicative Practice (${escapeAttr(activeLvl.shortLabel)})</span>
+                <h2 class="font-serif-luxury text-2xl font-bold text-navy-900">Conversations as per Scenario &amp; Substitution Drills</h2>
+              </div>
+              <div class="space-y-4">
+                ${tier.step5Dialogues.map(dlg => `
+                  <div class="rounded-2xl bg-ivory border border-gold-300/80 p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
+                    <div class="font-bold text-navy-900 text-sm sm:text-base">${escapeAttr(dlg.scenario)}</div>
+                    <div class="space-y-1.5 bg-white rounded-xl p-3.5 border border-slate-200">
+                      ${dlg.turns.map(turn => `<div><strong class="text-navy-900">${escapeAttr(turn.speaker)}:</strong> "${escapeAttr(turn.line)}"</div>`).join("")}
+                    </div>
+                    <div class="rounded-xl bg-sky-50/80 border border-sky-200 p-3 text-xs text-slate-700">
+                      <strong class="text-navy-900">Guided Substitution Drill:</strong> ${escapeAttr(dlg.substitutionDrill)}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </section>
+
+            <!-- STEP 6: RUBRIC, SOLO TAXONOMY & TESTS -->
+            ${renderEnglishUnitRubricAndSOLO(unit, activeLvl.id)}
+
+            <section class="rounded-2xl bg-white border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-slate-600">
+                ${escapeAttr(activeLvl.shortLabel)} Pre-Test: <strong>${res.preTest ? `${res.preTest.percentage}%` : "Not completed"}</strong> • ${escapeAttr(activeLvl.shortLabel)} Post-Test: <strong>${res.postTest ? `${res.postTest.percentage}%` : unlocked ? "Unlocked" : "Locked"}</strong>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="startTest('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}', 'pre')" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition">
+                  Start ${escapeAttr(activeLvl.shortLabel)} Pre-Test (50)
+                </button>
+                <button type="button" onclick="startTest('${escapeAttr(unit.id)}', '${escapeAttr(activeLvl.id)}', 'post')" class="px-4 py-2 rounded-xl ${unlocked ? "bg-emerald-700 hover:bg-emerald-600 text-white" : "bg-slate-200 text-slate-500 cursor-not-allowed"} text-xs font-extrabold transition">
+                  ${unlocked ? `Start ${escapeAttr(activeLvl.shortLabel)} Post-Test (100)` : "Complete Pre-Test First"}
+                </button>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderTestView() {
+        const test = appState.activeTest;
+        if (!test) return renderDashboardView();
+
+        if (test.submittedResult) {
+          const r = test.submittedResult;
+          const nextStepBtn = test.testType === "pre"
+            ? `<button type="button" onclick="startTest('${escapeAttr(test.unitId)}', '${escapeAttr(test.levelId)}', 'post')" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold transition">Unlock &amp; Start Post-Test (100)</button>`
+            : `<button type="button" onclick="navigateTo('dashboard')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs sm:text-sm font-extrabold transition">Return to English Units</button>`;
+
+          return `
+            <div class="space-y-6">
+              <section class="rounded-3xl bg-navy-900 text-white border border-gold-500/40 p-6 sm:p-8 space-y-4">
+                <div class="text-xs font-bold uppercase tracking-widest text-gold-300">${escapeAttr(test.unitTitle)} • ${escapeAttr(test.levelLabel)} • ${escapeAttr(test.label)}</div>
+                <h1 class="font-serif-luxury text-2xl sm:text-4xl font-bold text-white">Final English Assessment Result</h1>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  <div class="rounded-2xl bg-navy-800 border border-gold-400/50 p-4">
+                    <div class="text-xs text-slate-300">Final Percentage Score</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-gold-300 mt-1">${escapeAttr(r.percentage)}%</div>
+                  </div>
+                  <div class="rounded-2xl bg-navy-800 border border-slate-700 p-4">
+                    <div class="text-xs text-slate-300">Correct Answers</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">${r.correctCount} / ${r.total}</div>
+                  </div>
+                  <div class="rounded-2xl bg-navy-800 border border-slate-700 p-4">
+                    <div class="text-xs text-slate-300">Proficiency Status (75% Target)</div>
+                    <div class="text-xl sm:text-2xl font-extrabold ${r.passed ? "text-emerald-300" : "text-amber-300"} mt-1">${r.passed ? "Proficient" : "Review &amp; Retry"}</div>
+                  </div>
+                </div>
+                <div class="pt-3 flex flex-wrap gap-3">
+                  ${nextStepBtn}
+                  <button type="button" onclick="startTest('${escapeAttr(test.unitId)}', '${escapeAttr(test.levelId)}', '${escapeAttr(test.testType)}')" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-300 border border-gold-400/40 text-xs sm:text-sm font-bold transition">
+                    Retake Test (Re-Randomize)
+                  </button>
+                  <button type="button" onclick="openUnit('${escapeAttr(test.unitId)}', '${escapeAttr(test.levelId)}')" class="px-4 py-2.5 rounded-xl bg-white text-navy-900 text-xs sm:text-sm font-bold transition">
+                    Review English Unit
+                  </button>
+                </div>
+              </section>
+
+              <section class="rounded-2xl bg-white border border-slate-200 p-6 space-y-4">
+                <h2 class="font-serif-luxury text-2xl font-bold text-navy-900">Item-by-Item Answer &amp; Grammar Review</h2>
+                <div class="space-y-3">
+                  ${r.reviewItems.map(item => `
+                    <div class="rounded-xl border ${item.isCorrect ? "border-emerald-200 bg-emerald-50/40" : "border-rose-200 bg-rose-50/40"} p-4 space-y-1.5 text-xs sm:text-sm">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="font-bold text-navy-900">#${item.number} • ${escapeAttr(item.skill)}</span>
+                        <span class="font-bold px-2.5 py-0.5 rounded-full text-xs ${item.isCorrect ? "bg-emerald-700 text-white" : "bg-rose-700 text-white"}">${item.isCorrect ? "Correct" : "Incorrect"}</span>
+                      </div>
+                      <p class="text-slate-700">${escapeAttr(item.prompt)}</p>
+                      <div class="text-slate-800">Your Answer: <strong>${escapeAttr(item.chosenLabel)}.</strong> ${escapeAttr(item.chosenText)}</div>
+                      ${!item.isCorrect ? `<div class="text-emerald-900">Correct Answer: <strong>${escapeAttr(item.correctLabel)}.</strong> ${escapeAttr(item.correctText)}</div>` : ""}
+                      <div class="text-slate-600 text-xs"><em>Pedagogical Rationale:</em> ${escapeAttr(item.rationale)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+            </div>
+          `;
+        }
+
+        const answeredCount = Object.keys(test.answers).length;
+        return `
+          <div class="space-y-6">
+            <section class="rounded-3xl bg-navy-900 text-white border border-gold-500/40 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-widest text-gold-300">${escapeAttr(test.unitTitle)}</div>
+                <h1 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-white mt-1">${escapeAttr(test.label)}</h1>
+                <p class="text-xs text-slate-300 mt-1">All options are balanced in length and randomized. Submit to view your final percentage score.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span id="answered-counter" class="px-3.5 py-2 rounded-xl bg-navy-800 border border-gold-400/40 text-gold-300 text-xs font-bold">${answeredCount} / ${test.questions.length} Answered</span>
+                <button type="button" onclick="openUnit('${escapeAttr(test.unitId)}')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-semibold transition">
+                  Exit Test
+                </button>
+              </div>
+            </section>
+
+            <section class="space-y-4">
+              ${test.questions.map((q, qIdx) => {
+                const selectedOpt = test.answers[qIdx];
+                return `
+                  <article id="q-card-${qIdx}" class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-navy-900 text-gold-300">Item ${q.number} of ${test.questions.length}</span>
+                      <span class="text-xs font-semibold text-slate-500">${escapeAttr(q.skill)}</span>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-bold text-navy-900 leading-relaxed">${escapeAttr(q.prompt)}</h2>
+                    <div class="space-y-2.5">
+                      ${q.options.map((opt, optIdx) => {
+                        const isSelected = selectedOpt === optIdx;
+                        const btnClass = isSelected
+                          ? "w-full text-left p-3.5 rounded-xl border-2 border-navy-900 bg-gold-100 text-navy-950 font-semibold text-xs sm:text-sm transition flex items-start gap-3"
+                          : "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-gold-400 bg-white text-slate-700 text-xs sm:text-sm transition flex items-start gap-3";
+                        return `
+                          <button type="button" data-opt-idx="${optIdx}" onclick="selectOption(${qIdx}, ${optIdx})" class="${btnClass}">
+                            <span class="w-6 h-6 rounded-full bg-navy-900 text-gold-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${escapeAttr(opt.label)}</span>
+                            <span class="leading-relaxed">${escapeAttr(opt.text)}</span>
+                          </button>
+                        `;
+                      }).join("")}
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </section>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="text-xs sm:text-sm text-slate-600">
+                Complete all <strong>${test.questions.length}</strong> English items, then submit to calculate your percentage score.
+              </div>
+              <button type="button" onclick="submitActiveTest()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 text-xs sm:text-sm font-extrabold transition">
+                Submit &amp; View Percentage Score
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderApp() {
+        const root = document.getElementById("app-root");
+        if (!root) return;
+        try {
+          if (appState.view === "unit") {
+            root.innerHTML = renderUnitView();
+          } else if (appState.view === "test") {
+            root.innerHTML = renderTestView();
+          } else {
+            root.innerHTML = renderDashboardView();
+          }
+        } catch (err) {
+          root.innerHTML = `
+            <div class="rounded-2xl bg-rose-50 border border-rose-300 p-6 text-rose-950 space-y-2">
+              <div class="font-bold text-base">Display Error Recovered</div>
+              <p class="text-xs sm:text-sm">Return to the English units overview to continue.</p>
+              <button type="button" onclick="navigateTo('dashboard')" class="mt-2 px-4 py-2 rounded-xl bg-navy-900 text-gold-300 text-xs font-bold">Go to English Units</button>
+            </div>
+          `;
+        }
+      }
+
+      window.navigateTo = navigateTo;
+      window.setActiveLevel = setActiveLevel;
+      window.openUnit = openUnit;
+      window.startTest = startTest;
+      window.selectOption = selectOption;
+      window.submitActiveTest = submitActiveTest;
+      window.hideNotice = hideNotice;
+      window.downloadUnitPDF = downloadUnitPDF;
+      window.downloadAllUnitsPDF = downloadAllUnitsPDF;
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderApp);
+      } else {
+        renderApp();
+      }
+    })();
+  </script>
+</body>
+</html>
